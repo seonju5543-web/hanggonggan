@@ -23410,14 +23410,6 @@
    "auto": true,
    "attachments": [
     {
-     "name": "장학금 신청 주요 일정",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
-    },
-    {
-     "name": "장학금 지침 전문(2026. 08. 03.)",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
-    },
-    {
      "name": "서식1. 국가근로장학생 지원서.hwp",
      "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F57138&fname=7A6B52B09A124EE28BDBBC42F33C2341_.hwp&ogrfname=%EC%84%9C%EC%8B%9D1.+%EA%B5%AD%EA%B0%80%EA%B7%BC%EB%A1%9C%EC%9E%A5%ED%95%99%EC%83%9D+%EC%A7%80%EC%9B%90%EC%84%9C.hwp"
     },
@@ -26656,10 +26648,6 @@
    "paidGate": "2026-11-26",
    "attachments": [
     {
-     "name": "장학금 규정 전문(2021. 10. 1.)",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
-    },
-    {
      "name": "(붙임1) 국가근로장학생 지원서.hwp",
      "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F57138&fname=C32E6EFDD8BD4FD6B86EAEAA94083529_.hwp&ogrfname=%28%EB%B6%99%EC%9E%841%29+%EA%B5%AD%EA%B0%80%EA%B7%BC%EB%A1%9C%EC%9E%A5%ED%95%99%EC%83%9D+%EC%A7%80%EC%9B%90%EC%84%9C.hwp"
     },
@@ -26777,12 +26765,7 @@
    "noForm": "자동 등록(검수 전) 2026-11-26 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-11-26",
-   "attachments": [
-    {
-     "name": "교육기본시설/부속시설",
-     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
-    }
-   ],
+   "attachments": [],
    "sourceUrl": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71122&cate=8",
    "sourceKind": "auto"
   },
@@ -30307,18 +30290,6 @@
    "paidGate": "2026-12-16",
    "attachments": [
     {
-     "name": "장학금 신청 주요 일정",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
-    },
-    {
-     "name": "장학금 규정 전문(2021. 10. 1.)",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
-    },
-    {
-     "name": "장학금 지침 전문(2026. 08. 03.)",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
-    },
-    {
      "name": "본문이미지-1920x300.png",
      "url": "https://www.seoultech.ac.kr/site/ko/2021/res/img/sub_title3444.png",
      "bodyImage": true
@@ -33438,6 +33409,11 @@
      "school": "고려대학교",
      "url": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MzclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
      "id": "notice:https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MzclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg=="
+    },
+    {
+     "school": "상명대학교",
+     "url": "https://www.smu.ac.kr/kor/life/notice.do?mode=view&articleNo=771327&article.offset=0&articleLimit=10",
+     "id": "notice:https://www.smu.ac.kr/kor/life/notice.do?articleno=771327"
     }
    ],
    "scopeFrom": "같은 사업이 고려대학교 게시판에도 올라옴(자동) — 고려대학교 게시판 https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5MzclMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D"
@@ -34067,6 +34043,21 @@
      "school": "아주대학교",
      "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381439&article.offset=0&articleLimit=10",
      "id": "notice:https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?articleno=381439"
+    },
+    {
+     "school": "성균관대학교",
+     "url": "https://www.skku.edu/skku/campus/skk_comm/notice06.do?mode=view&articleNo=143103&article.offset=0&articleLimit=10",
+     "id": "notice:https://www.skku.edu/skku/campus/skk_comm/notice06.do?articleno=143103"
+    },
+    {
+     "school": "전남대학교",
+     "url": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71409&cate=8",
+     "id": "notice:https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardid=5&cate=8&key=71409"
+    },
+    {
+     "school": "연세대학교",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/945092/artclView.do",
+     "id": "notice:https://www.yonsei.ac.kr/bbs/sc/58/945092/artclView.do"
     }
    ],
    "scopeFrom": "같은 사업이 아주대학교 게시판에도 올라옴(자동) — 아주대학교 게시판 https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=view&articleNo=381439&article.offset=0&articleLimit=10"
@@ -34356,8 +34347,8 @@
    "kindConfidence": "high",
    "kindFrom": "로봇(원문) 2027-01-01",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
+   "amount": "150만원",
+   "amountValue": 1500000,
    "deadline": "2027-01-15",
    "deadlineFrom": "게시판 요약 · ~2027/1/15",
    "period": "접수 ~2027-01-15",
@@ -34388,18 +34379,6 @@
      "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=CCC5FACFA3CB43E694E74C8C99B02AC5_.hwp&ogrfname=%5B%EB%B6%99%EC%9E%842-2%5D+2027%EB%85%84+%EB%82%98%EB%9E%98+%EC%9E%A5%ED%95%99%EC%83%9D+%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
     },
     {
-     "name": "장학금 신청 주요 일정",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/35C76D28D5004E32A52A4B7CF3701664.pdf"
-    },
-    {
-     "name": "장학금 규정 전문(2021. 10. 1.)",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/38060CD67CC14E0BBAFF76DBED5063C4.pdf"
-    },
-    {
-     "name": "장학금 지침 전문(2026. 08. 03.)",
-     "url": "https://www.seoultech.ac.kr/storage/www/ckfinder/files/A84CAB85EB1B467C8E719DF534E772A9.pdf"
-    },
-    {
      "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
      "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=CDAF9499648E46B1A5E34BFFA42B4088_.jpg&ogrfname=%5B%EB%B6%99%EC%9E%841%5D+2027%EB%85%84+%EC%9A%B0%EC%96%91%EC%9E%AC%EB%8B%A8+%EC%8B%A0%EA%B7%9C+%EC%9E%A5%ED%95%99%EC%83%9D+%EB%AA%A8%EC%A7%91+%ED%99%8D%EB%B3%B4+%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
     },
@@ -34420,7 +34399,19 @@
     }
    ],
    "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=5233&bidx=899284&qidx=5233&cate=0&allboard=true&nowpage=1",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "announceDate": "2027-02-16",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1500000,
+    "ratio": 0,
+    "min": 1500000,
+    "max": 1500000,
+    "raw": "지원내용 ※지원 분야 중복 신청 불가, 한 가정에 1명만 신청 가능 ※우양재단장학은타재단장학과중복수혜가능(재단 내장학은중복수혜 불가) -생활비성 학업장려금 학기별 150만원 지원 (최대 4학기) 장학명 학교기준 성적 기준 구분"
+   },
+   "amountFrom": "공고 원문",
+   "sameAs": "우양재단",
+   "sameAsFrom": "자동"
   },
   {
    "id": "auto-282bnum5233cate0qidx5233",
@@ -34440,8 +34431,7 @@
    "period": "접수 ~2027-01-20",
    "summary": "서울과학기술대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "서울과학기술대학교"
+    "selective": true
    },
    "documents": [
     "가족관계증명서(%또는하 명의)",
@@ -34498,7 +34488,20 @@
    },
    "amountFrom": "공고 원문",
    "sameAs": "종근당고촌재단",
-   "sameAsFrom": "자동"
+   "sameAsFrom": "자동",
+   "alsoPostedAt": [
+    {
+     "school": "명지대학교",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/238246/artclView.do",
+     "id": "notice:https://www.mju.ac.kr/bbs/mjukr/145/238246/artclView.do"
+    },
+    {
+     "school": "한국외국어대학교",
+     "url": "https://dep.hufs.ac.kr/bbs/student/2431/277127/artclView.do",
+     "id": "notice:https://dep.hufs.ac.kr/bbs/student/2431/277127/artclView.do"
+    }
+   ],
+   "scopeFrom": "같은 사업이 명지대학교 게시판에도 올라옴(자동) — 명지대학교 게시판 https://www.mju.ac.kr/bbs/mjukr/145/238246/artclView.do"
   },
   {
    "id": "auto-730bnum5233cate0qidx5233",
@@ -34667,11 +34670,11 @@
    "kindConfidence": "high",
    "kindFrom": "로봇(원문) 2027-01-01",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
-   "deadline": null,
+   "amount": "250만원",
+   "amountValue": 2500000,
+   "deadline": "2027-01-05",
    "listedAt": "2027-01-01",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2027-01-05",
    "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true,
@@ -34701,7 +34704,29 @@
     }
    ],
    "sourceUrl": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=100&CONTENTS_NO=5&SITE_NO=2&P_TAB_NO=5&TAB_NO=&BOARD_SEQ=4&BOARD_CATEGORY_NO=11&BBS_SEQ=30407&pageNo=2",
-   "sourceKind": "auto"
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "□ 지원조건 : 졸업 후 장학금 수혜 횟수에 해당하는 기간만큼(수혜 학기당 6개월, 180일) 영농 및 농림축산식품 분야에 취업 또는 창업하여 의무종사"
+   ],
+   "eligibilityFrom": "공고문 첨부",
+   "deadlineFrom": "공고문 첨부",
+   "openDate": "2026-12-01",
+   "announceDate": "2027-02-01",
+   "excerpts": [
+    "□ 신청기간 : 2026.12.1.(화) 10시~ 2027.1.5.(화) 17시",
+    "□ 신청방법 : 한국농어촌희망재단 홈페이지(PC 또는 스마트폰, www.rhof.or.kr)에서 온라인 신청",
+    "□ 결과발표 : 2027.2.1.(월) 17시 예정(재단 학생장학시스템에서 확인)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 2500000,
+    "ratio": 0,
+    "min": 2500000,
+    "max": 2500000,
+    "raw": "장학금 : 매학기 등록금 전액 + 학업장려금 250만원 타 장학금과 중복 수혜 불가"
+   },
+   "amountFrom": "공고 원문"
   },
   {
    "id": "auto-kuk2351215890artclviewdo",
@@ -34849,15 +34874,14 @@
    "kindConfidence": "high",
    "kindFrom": "로봇(원문) 2027-01-01",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
+   "amount": "최대 500만원",
+   "amountValue": 5000000,
    "deadline": null,
    "listedAt": "2027-01-01",
    "period": "접수 기간 원문 확인",
    "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "중앙대학교"
+    "selective": true
    },
    "documents": [
     "지원 자격·제출 서류는 원문 공고에서 확인"
@@ -34883,7 +34907,27 @@
    "excerpts": [
     "주소: 서울시 금천구 가산디지털1로 233(가산동, 에이스하이엔드9차) 102호 더 라이트핸즈 전화 02-866-0126 ※ 신청서 접수 기간에는 전화량이 많아 이메일로 문의하시면 신속한 답변을 받으실 수 있습니다.\" style=\"vertical-align: baseline; border: 0px solid rgb(0, 0, 0);\">"
    ],
-   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "applyEmail": "scholar@therighthands.or.kr",
+   "applyEmailSource": "(scholar@therighthands.or.kr) 제출",
+   "applyEmailFrom": "공고문 첨부(OCR)",
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "모집 대상 : 대한민국 국적의 국내 대학 재학생 (2학년~3학년)",
+    "(2027년 3월 기준 잔여 학기 3학기 이상)",
+    "모집과정"
+   ],
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 5000000,
+    "ratio": 0,
+    "min": 5000000,
+    "max": 5000000,
+    "upTo": true,
+    "raw": "지원내역:등록금 or 학업보조금 중 선택1 2027.1.18 (월)~2.5 (금)오후2시 * 등록금:한 학기당 최대 500만원 내에서 본인이부담하는 금액지원 (500만원 초과분 및 등록금 외 자율경비 납부금은 본인 부담) * 학업보조금:매월 50만원 지원"
+   },
+   "amountFrom": "공고 원문",
+   "scopeFrom": "로봇 2027-01-02 · 원문 증거로 전국 — 접수 이메일 도메인 therighthands.or.kr (학교 밖) (게시: 중앙대학교)"
   },
   {
    "id": "auto-jukr145238319artclviewdo",
@@ -35118,11 +35162,14 @@
    "period": "접수 ~2027-01-20",
    "summary": "고려대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "고려대학교"
+    "selective": true
    },
    "documents": [
-    "지원 자격·제출 서류는 원문 공고에서 확인"
+    "개인정보 수집:이용 동의서(지원자, 보호자 각 14) | 붙임3 |",
+    "학자금 지원구간 통지서 1부 |",
+    "국가 수급 대상자가 아닌 경우 @-© 행정복지센터",
+    "®-@ 보호자 건강 장기요양 보험료 납부확인서(2025년 1월~현재) 1부",
+    "®-© 지방세 세목별 과세증명서 또는 미과세 증명서(과세년도 2026년)"
    ],
    "duplicable": true,
    "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
@@ -35153,7 +35200,14 @@
    "excerpts": [
     "- 접수기간 : ~2027년 1월 20일(수)"
    ],
-   "excerptNote": "공고 원문에서 그대로 발췌 (자동)"
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "applyEmail": "hyeanfd@hyeanfd.org",
+   "applyEmailSource": "가. 모든 서류를 PDF 파일로 변환 후 이메일 접수 (hyeanfd@hyeanfd.org)",
+   "applyEmailFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-14",
+   "announceDate": "2027-02-12",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "scopeFrom": "로봇 2027-01-02 · 원문 증거로 전국 — 접수 이메일 도메인 hyeanfd.org (학교 밖) (게시: 고려대학교)"
   },
   {
    "id": "auto-5menuid100ptabno5siteno2-09e95lu",
@@ -35166,15 +35220,14 @@
    "kindConfidence": "low",
    "kindFrom": "로봇(원문) 2027-01-01",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
-   "deadline": null,
+   "amount": "최대 150만원",
+   "amountValue": 1500000,
+   "deadline": "2027-01-15",
    "listedAt": "2027-01-01",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2027-01-15",
    "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
-    "selective": true,
-    "schoolOnly": "중앙대학교"
+    "selective": true
    },
    "documents": [
     "지원 자격·제출 서류는 원문 공고에서 확인"
@@ -35210,7 +35263,28 @@
     "1. 위드다문화 장학사업 규정.pdf",
     "2. 위드다문화 장학사업 지원 신청서.hwp",
     "3. 위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf"
-   ]
+   ],
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "applyEmail": "supervision@damunwha.or.kr",
+   "applyEmailSource": "•접수: supervision@damunwha.or.kr",
+   "applyEmailFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-14",
+   "excerpts": [
+    "·접수기간: 2026년 12월 14일 월요일 부터 2027년 1월 15일 금요일 까지",
+    "·문의 : contact@damunwha.or.kr /02)6052-1428"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1500000,
+    "ratio": 0,
+    "min": 1500000,
+    "max": 1500000,
+    "upTo": true,
+    "raw": "|선발 총원 및 장학금액 ·총 0명에게 최대 150만원 한도.(단, 등록금에 한하여 지원) |접수 및 Q&A •접수: supervision@damunwha.or.kr"
+   },
+   "amountFrom": "공고 원문",
+   "scopeFrom": "로봇 2027-01-02 · 원문 증거로 전국 — 접수 이메일 도메인 damunwha.or.kr (학교 밖) (게시: 중앙대학교)"
   },
   {
    "id": "auto-5menuid100ptabno5siteno2-0mj508v",
@@ -35877,11 +35951,11 @@
    "kindConfidence": "high",
    "kindFrom": "로봇(원문) 2027-01-02",
    "provider": "주관 기관 원문 확인",
-   "amount": "금액 원문 확인",
-   "amountValue": 0,
-   "deadline": null,
+   "amount": "120만원",
+   "amountValue": 1200000,
+   "deadline": "2027-01-04",
    "listedAt": "2027-01-02",
-   "period": "접수 기간 원문 확인",
+   "period": "접수 기간 ~2027-01-04",
    "summary": "중앙대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
    "eligibility": {
     "selective": true
@@ -35929,7 +36003,40 @@
    "applyEmail": "dream@insulationkorea.co.kr",
    "applyEmailSource": "… 신청 안내 ㅇ 신청 기간: 2026. 12. 28.(월)~2027. 01. 04.(월) 15:00까지 ㅇ 신청 방법 - 신청 서류 작성 및 구비 후 메일 접수(dream@insulationkorea.co.kr) - 메일/파일 제목은 『드림재단 장학금 신청서_이름_학교』로 작성 ㅇ 신청 양식 - 인슐레이션코리아 드림재단(www.ikdream.kr)*에서 다운로드 * 안 …",
    "applyEmailFrom": "공고 원문",
-   "scopeFrom": "로봇 2027-01-02 · 원문 증거로 전국 — 접수 이메일 도메인 insulationkorea.co.kr (학교 밖) (게시: 중앙대학교)"
+   "scopeFrom": "로봇 2027-01-02 · 원문 증거로 전국 — 접수 이메일 도메인 insulationkorea.co.kr (학교 밖) (게시: 중앙대학교)",
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-28",
+   "announceDate": "2027-02-01",
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "지원 대상 : -한국 내 학교에서 공부하는 한국 학생 및 외국인 유학생",
+    "※고등학생,대학생,대학원생(석사)",
+    "※ 학업 성적이 우수한 자 또는 저소득층 자녀",
+    "<지원자 학교 소재에 따른 수혜 여부>",
+    "한국 소재 학교 외국 소재 학교",
+    "<지원자 현재 상태에 따른 수혜 여부>",
+    "예비 고1",
+    "고등학생",
+    "대학원생(석사)*",
+    "*석박사 과정의 경우 석사에 해당하는 학기까지만 지원 가능",
+    "※ 학업의 연속성이 끊기는 휴학생, 복학예정,재수생은 지원 불가(현재 재학생 기준)",
+    "※ 입학예정자(고등학교, 대학교, 대학원)는 합격증 또는 관련 서류 제출",
+    "- 1 -"
+   ],
+   "excerpts": [
+    "0 신청 기간: 2026.12. 28.(월)~2027.01. 04.(월) 15:00까지",
+    "신청 방법 : -신청 서류 작성 및 구비 후 메일 접수(dream@insulationkorea.co.kr)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1200000,
+    "ratio": 0,
+    "min": 1200000,
+    "max": 1200000,
+    "raw": "지원 내용 -1인당120만원,60명선발 -선발은인당 최초 1회만 가능하며, 다회 지급 불가 -학자금·생활비 용도의 장학금이며,중복수혜가가능하므로타 기관과 협의 지원절차 지원 선발(서류 심사) 행사 참여"
+   },
+   "amountFrom": "공고 원문"
   },
   {
    "id": "auto-otice06doarticleno143104",
@@ -35995,6 +36102,427 @@
     "raw": "(2027년 1학기 입학생, 복학예정자 지원 가능, 타장학금과 중복수혜 가능)"
    },
    "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-leno279160srcategoryid22",
+   "name": "[학생지원팀] 2027년 인천공항 가치점프 7기 대학생 교육봉사자(장학샘) 모집 안내",
+   "boardTitle": "[학생지원팀] 2027년 인천공항 가치점프 7기 대학생 교육봉사자(장학샘) 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "교내 증거 없음 — 기본값"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "300만원",
+   "amountValue": 3000000,
+   "deadline": "2027-01-07",
+   "listedAt": "2027-01-02",
+   "period": "접수 기간 ~2027-01-07",
+   "summary": "가톨릭대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "가톨릭대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [
+    {
+     "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+     "url": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=download&articleNo=279160&attachNo=228729"
+    }
+   ],
+   "sourceUrl": "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=view&articleNo=279160&article.offset=0&articleLimit=10&srCategoryId=22",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "1. 모집 대상",
+    "ㆍ* 인천:경기 지역에서 10개월간 꾸준히 활동할 수 있는 대학(원) 재학생 (휴학생, 외국 =",
+    "적 대학(원)생 지원 가능)",
+    "※2027년 1학기 기준 잔여 학기가 2학기 이상인 자만 지원 가능",
+    "※졸업예정자 지원 불가"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-24",
+   "excerpts": [
+    "4. 접수 기간: 2026년 12월 24일(목) ~ 2027년 1월 7일(목) 23:59까지",
+    "5. 접수 방법 : 온라인 접수 (www.value-jump.org)",
+    "서류 심사 결과 발표 2027년 1월 19일(화)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 3000000,
+    "ratio": 0,
+    "min": 3000000,
+    "max": 3000000,
+    "raw": "1. 장학금: 연간 300만원(장학금 250만원 + 활동 지원금 50만원, 분할 지급) 2. 인천국제공항공사 장학 증서 및 수료증 수여 ※활동 우수자에게는 표창장 및 특전 수여 3. 진로/취업 멘토링(온오프라인) 준비), 워크(진로 탐색), 라이프(취미 공유 및 자기계발) 멘토링 제공 4. 역량 강화 교육 제공"
+   },
+   "amountFrom": "공고 원문"
+  },
+  {
+   "id": "auto-archgbn0searchordersort0-02xerfs",
+   "name": "2027년도 우양재단 신규 장학생 모집",
+   "boardTitle": "2027년도 우양재단 신규 장학생 모집",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": null,
+   "listedAt": "2027-01-02",
+   "period": "접수 기간 원문 확인",
+   "summary": "강원대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "강원대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [
+    {
+     "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261224013545166.hwp&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842-1]%202027%EB%85%84%20%EB%A7%88%EB%A3%A8%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    },
+    {
+     "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261224013545288.hwp&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842-2]%202027%EB%85%84%20%EB%82%98%EB%9E%98%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    },
+    {
+     "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+     "url": "https://kangwon.ac.kr/ko/cmmn/download.do?dn=20261224013545385.hwp&path=/bbs/34&fn=[%EB%B6%99%EC%9E%842-3]%202027%EB%85%84%20%EB%8B%A4%EC%86%9C%20%EC%9E%A5%ED%95%99%EC%83%9D%20%EC%8B%A0%EC%B2%AD%EC%84%9C.hwp"
+    }
+   ],
+   "sourceUrl": "https://kangwon.ac.kr/ko/bbs/750/detail.do?pstSn=2584&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-qlmjzmaw5kv29yzcuzrcuyng-1cxtqmo",
+   "name": "[교외-1/10]2027학년도 이한열기념사업회 이한열 장학생 선발 안내(재단지원)",
+   "boardTitle": "[교외-1/10]2027학년도 이한열기념사업회 이한열 장학생 선발 안내(재단지원)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목 표식 「[교외」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "150만원",
+   "amountValue": 1500000,
+   "deadline": "2027-01-10",
+   "deadlineFrom": "공고 원문 · [교외-1/10]2027학년도 이한열기념사업회 이한열 장학생 선발 안내(재단지원)",
+   "period": "접수 ~2027-01-10",
+   "summary": "고려대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "장학금 신청서 (이한열기념사업회 홈페이지 장학금신청 게시판에 첨부된 링크를 이용해 제출)",
+    "장학생 추천서",
+    "이한열기념사업회 홈페이지의 “ 이한열장학회 ” 소개글에서 파일 내려받아 작성 후 PDF 로 변환해서 장학생 신청서 구글폼에 첨부",
+    "재학증명서 각 1통 (1 차 서류심사 합격자에 한함 , 면접 시 제출)"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [
+    {
+     "name": "공문) 261223_장학생선발의 건.hwp",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233650/download.do"
+    }
+   ],
+   "sourceUrl": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5NDIlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
+   "sourceKind": "auto",
+   "alsoPostedAt": [
+    {
+     "school": "건국대학교",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1215649/artclView.do",
+     "id": "notice:https://www.konkuk.ac.kr/bbs/konkuk/235/1215649/artclView.do"
+    }
+   ],
+   "scopeFrom": "같은 사업이 건국대학교 게시판에도 올라옴(자동) — 건국대학교 게시판 https://www.konkuk.ac.kr/bbs/konkuk/235/1215649/artclView.do",
+   "openDate": "2026-12-28",
+   "announceDate": "2027-01-19",
+   "documentsFrom": "공고 원문",
+   "eligibilityLines": [
+    "1. 지급대상 : 전국 전문대 , 4 년제 대학 ( 정규 및 비정규 ) 재학생",
+    "(2027 년 1 학기 입학생 , 복학예정자 지원 가능 , 타장학금과 중복수혜 가능 )"
+   ],
+   "excerpts": [
+    "2. 선발인원 및 지급액 : 6 명 / 각 150 만 원",
+    "5. 신청 기간 : 2026 년 12 월 28 일 ( 월 ) ~2027 년 1 월 10 일 ( 일 ) 자정까지",
+    "1) 서류심사 결과 발표 : 2027 년 1 월 19( 화 )",
+    "7. 문의 : ( 사 ) 이한열기념사업회 02-325-7216 / leehy19870609@hanmail.net"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 1500000,
+    "ratio": 0,
+    "min": 1500000,
+    "max": 1500000,
+    "raw": "2. 선발인원 및 지급액 : 6 명 / 각 150 만 원"
+   },
+   "amountFrom": "공고 원문",
+   "exclusivity": {
+    "kind": "allowed",
+    "scope": "external",
+    "raw": "(2027 년 1 학기 입학생 , 복학예정자 지원 가능 , 타장학금과 중복수혜 가능 )"
+   },
+   "exclusivityFrom": "공고 원문"
+  },
+  {
+   "id": "auto-2763viewdocurrentpageno1",
+   "name": "2027년 우양재단(마루/나래/다솜) 신규 장학생 모집(~1/15)",
+   "boardTitle": "2027년 우양재단(마루/나래/다솜) 신규 장학생 모집(~1/15)",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-15",
+   "deadlineFrom": "게시판 요약 · ~1/15",
+   "period": "접수 ~2027-01-15",
+   "summary": "국민대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "국민대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [],
+   "sourceUrl": "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12763/view.do?currentPageNo=1",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-2028stipendiumhungaricum",
+   "name": "장학 2027-2028 헝가리 정부초청 장학생 Stipendium Hungaricum 모집 안내",
+   "boardTitle": "장학 2027-2028 헝가리 정부초청 장학생 Stipendium Hungaricum 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "본문 「교내장학」"
+   ],
+   "kindConfidence": "low",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2027-01-15",
+   "listedAt": "2027-01-02",
+   "period": "접수 기간 ~2027-01-15",
+   "summary": "숭실대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "숭실대학교"
+   },
+   "documents": [
+    "지원서"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [
+    {
+     "name": "붙임-1-2027-2028-헝가리-정부초청-장학생-모집요강_한국-지원자-안내.pdf",
+     "url": "https://scatch.ssu.ac.kr/download.php?data=1iZBAEYP01G24N2v6wVl9s5jGa0smQ8%2B8HVba1YhOwKiKp0Ym%2FP%2FpR0dBOZOTbHzGy%2BTusAioC15PqvrQTvbszNKlgrZzkzuV1Almn%2FT24kgzmRD40O6UvO3Hf%2BJ%2Bu%2FnF61EJXcRvkhxbNQTtni7Qpr%2FYwKs0QlONJlTjjlH6BNob9%2FWpBXPmpxEFg%2FuQnD4TH7AR36N9qYtI27fs22SaZ8hPHFphax%2FbQe1ttnqKNb%2FEViNIX2ONBC%2FeshdVWQs528%2BAfBl9xx7QmEjFS1JbQZA6zBoc%2Bj%2BnBDxJXMelJF8jP9TYowVMizhZJ3UCPFYhIfgmD91LonZk9QKKbiZFbYxVO7n7R8LGB6pS1WoqSo%3D"
+    }
+   ],
+   "sourceUrl": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?f&category=%EC%9E%A5%ED%95%99&paged=1&slug=2027-2028-%ED%97%9D%EA%B0%80%EB%A6%AC-%EC%A0%95%EB%B6%80%EC%B4%88%EC%B2%AD-%EC%9E%A5%ED%95%99%EC%83%9D-stipendium-hungaricum-%EB%AA%A8%EC%A7%91-%EC%95%88%EB%82%B4&keyword=%EC%9E%A5%ED%95%99",
+   "sourceKind": "auto",
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "eligibilityLines": [
+    "4.지원자격:2027년 가을형가리 대학/대학원 입학희망자로서아래요건을 모두충족하는자",
+    "학사과정/OTM",
+    "석사과정",
+    "박사과정",
+    "학력 고등학교 학력(검정고시 포함)이상",
+    "학사학위 이상",
+    "석사학위 이상",
+    "(연령) 2027.8. 31. 기준 만 18세 이상 (2009. 8. 31. 이전 출생자)",
+    "공통 (국적) 대한민국 국적자(형가리 이중국적자 지원 불가)",
+    "해외 고교/대학 졸업자 지원 가능(단, 해외 유학 미경험자 우대)",
+    "장기간 해외 유학이 가능할 정도로 심신이 건강한 자"
+   ],
+   "excerpts": [
+    "ㅇ온라인 지원 접수마감:2027. 1.15.(금) 14:00*(중앙 유럽표준시, CET)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-ticedoarticleno233069631",
+   "name": "2027 사회복지법인 함께걷는아이들 빛의소리 영아티스트 오디션 장학생 모집 안내",
+   "boardTitle": "2027 사회복지법인 함께걷는아이들 빛의소리 영아티스트 오디션 장학생 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「법인」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": "2026-12-31",
+   "listedAt": "2027-01-02",
+   "period": "접수 기간 ~2026-12-31",
+   "summary": "영남대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "영남대학교"
+   },
+   "documents": [
+    "복지카드 또는 장애인 증명서 사본 1부 고가 매도",
+    "음악 활동 증빙자료 (연주 영상, 수상 자료 등) |"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [
+    {
+     "name": "01. 2027_빛의소리_영아티스트_오디션_장학생_모집_공고문.pdf",
+     "url": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=fileDownload&articleNo=233069631&attachNo=384995"
+    }
+   ],
+   "sourceUrl": "https://www.yu.ac.kr/scholar/notice/notice.do?mode=view&articleNo=233069631&article.offset=0&articleLimit=10",
+   "sourceKind": "auto",
+   "eligibilityLines": [
+    "2. 지원 자격 [아래 요건을 모두 충족하는 경우 지원 가능]",
+    "> 만15세이상 24세이하인자(2003 년생~2012 년생)",
+    "바이올린 또는 첼로에 적성과 재능이 있고, 전문 음악인으로 성장하려는 의지가 있는 자",
+    "+ 다음 사항에 협조할 수 있는 자",
+    "함께걷는아이들 주최 장학생 OT 및 장학증서 수여식 참석",
+    "<) 20000 한미약품 함께 걷는 아이들"
+   ],
+   "eligibilityFrom": "공고문 첨부(OCR)",
+   "deadlineFrom": "공고문 첨부(OCR)",
+   "openDate": "2026-12-01",
+   "documentsFrom": "공고문 첨부(OCR)",
+   "excerpts": [
+    "지원 기간 : 2027. 3. ~ 2029. 2. (2 년)",
+    "+ 신청기간:2026년12월1일(화) ~ 12 월 31 일(목)"
+   ],
+   "excerptNote": "공고문 첨부에서 그대로 발췌 (자동)"
+  },
+  {
+   "id": "auto-391detailviewdocategory6",
+   "name": "2027년 (재)우양재단 신규 장학생(마루. 나래. 다솜) 모집 안내",
+   "boardTitle": "2027년 (재)우양재단 신규 장학생(마루. 나래. 다솜) 모집 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "제목의 바깥 기관 낱말 「재단」"
+   ],
+   "kindConfidence": "high",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "금액 원문 확인",
+   "amountValue": 0,
+   "deadline": null,
+   "listedAt": "2027-01-02",
+   "period": "접수 기간 원문 확인",
+   "summary": "전북대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true,
+    "schoolOnly": "전북대학교"
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [],
+   "sourceUrl": "https://www.jbnu.ac.kr/web/Board/221391/detailView.do?category=6",
+   "sourceKind": "auto"
+  },
+  {
+   "id": "auto-bbssc58945091artclviewdo",
+   "name": "2027학년도 상반기 제49회 r굿패밀리•대원•장학생』 선발 안내",
+   "boardTitle": "2027학년도 상반기 제49회 r굿패밀리•대원•장학생』 선발 안내",
+   "type": "교외",
+   "kindEvidence": [
+    "접수 이메일 도메인 daum.net (학교 밖)"
+   ],
+   "kindConfidence": "mid",
+   "kindFrom": "로봇(원문) 2027-01-02",
+   "provider": "주관 기관 원문 확인",
+   "amount": "2,600만원",
+   "amountValue": 26000000,
+   "deadline": "2027-01-29",
+   "deadlineFrom": "공고 원문 · 2026.12.21 ~ 2026.12.29 1. 접수기간 : 2026. 12 21(월) - 2027. 1. 29(금)",
+   "period": "접수 ~2027-01-29",
+   "summary": "연세대학교 게시판에서 수집돼 자동 등록된 공고예요(검수 전). 지원 자격·금액·마감·신청 방법은 반드시 원문 공고에서 확인하세요.",
+   "eligibility": {
+    "selective": true
+   },
+   "documents": [
+    "지원 자격·제출 서류는 원문 공고에서 확인"
+   ],
+   "duplicable": true,
+   "note": "수집 로봇이 자동 등록한 공고예요(검수 전). 세부 내용이 실제와 다를 수 있으니 원문 공고를 꼭 확인하세요.",
+   "noForm": "자동 등록(검수 전) 2027-01-02 — 양식 스키마화는 검수 후 진행",
+   "auto": true,
+   "paidGate": "2027-01-02",
+   "attachments": [
+    {
+     "name": "제49회 27 상반기 대원 장학생 모집공고문.hwp",
+     "url": "https://www.yonsei.ac.kr/bbs/sc/58/1016245/download.do"
+    }
+   ],
+   "sourceUrl": "https://www.yonsei.ac.kr/bbs/sc/58/945091/artclView.do",
+   "sourceKind": "auto",
+   "applyEmail": "goodfamily0510@daum.net",
+   "applyEmailSource": "2. 신청접수 : 이메일 접수 ( goodfamily0510@daum.net )",
+   "applyEmailFrom": "공고 원문",
+   "excerpts": [
+    "1. 접수기간 : 2026. 12 21(월) - 2027. 1. 29(금)",
+    "*문의처 : 031-732-0677"
+   ],
+   "excerptNote": "공고 원문에서 그대로 발췌 (자동)",
+   "amountSpec": {
+    "kind": "fixed",
+    "value": 26000000,
+    "ratio": 0,
+    "min": 26000000,
+    "max": 26000000,
+    "raw": "4. 장학지원금 : 2,600만원 ( 대학생 100만원. 고등학생 30만원 )"
+   },
+   "amountFrom": "공고 원문",
+   "scopeFrom": "로봇 2027-01-02 · 원문 증거로 전국 — 접수 이메일 도메인 daum.net (학교 밖) (게시: 연세대학교)"
   }
  ]
 }

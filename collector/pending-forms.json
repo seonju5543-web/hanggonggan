@@ -1859,6 +1859,42 @@
    "schematized": false,
    "tries": 1,
    "lastTryAt": "2027-01-02"
+  },
+  {
+   "id": "auto-archgbn0searchordersort0-02xerfs",
+   "name": "2027년도 우양재단 신규 장학생 모집",
+   "target": "2027년도 우양재단 신규 장학생 모집",
+   "added": "2027-01-02",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-jukr145238367artclviewdo",
+   "name": "2027학년도 1학기 보훈장학금 신청 안내",
+   "target": "2027학년도 1학기 보훈장학금 신청 안내",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
+  },
+  {
+   "id": "auto-qlmjzmaw5kv29yzcuzrcuyng-0b13wu8",
+   "name": "[교외-1/20]2027학년도 혜안재단 제2기 미래장학생 모집 안내(재단지원)",
+   "target": "2027학년도 혜안재단 제2기 미래장학생 모집 안내(재",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
+  },
+  {
+   "id": "auto-5menuid100ptabno5siteno2-09e95lu",
+   "name": "2027학년도 상반기 위드다문화 장학생 선발 공고",
+   "target": "2027학년도 상반기 위드다문화 장학생 선발 공고",
+   "added": "2027-01-02",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }

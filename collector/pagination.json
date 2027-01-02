@@ -5,7 +5,7 @@
    "kind": "page",
    "param": "pageNo"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.yonsei.ac.kr/bbs/sc/58/artclList.do?findClSeq=257": {
   "ok": false,
@@ -85,7 +85,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice.do?mode=list&srCategoryId=22": {
   "ok": false,
@@ -97,7 +97,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.kyonggi.ac.kr/www/selectBbsNttList.do?key=7520&bbsNo=1073&pageUnit=10&sf.pnos=1073&sf.pnos=888&searchCnd=WRTER&searchKrwd=%EC%9E%A5%ED%95%99": {
   "ok": false,
@@ -113,7 +113,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://home.knu.ac.kr/HOME/knussw/index.htm": {
   "ok": false,
@@ -242,7 +242,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.gachon.ac.kr/kor/7986/subview.do": {
   "ok": false,
@@ -318,7 +318,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.ikef.or.kr/page.php?id=%2Fkj%2Fscholar_schedule": {
   "ok": true,
@@ -326,7 +326,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://foundation.miraeasset.com/ko/news/notice/list.do": {
   "ok": false,
@@ -354,7 +354,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://paan.or.kr/": {
   "ok": false,
@@ -398,7 +398,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.iljufoundation.org/homepage/index.do": {
   "ok": false,
@@ -462,7 +462,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.sookmyung.ac.kr/kr/news/event.do": {
   "ok": false,
@@ -478,7 +478,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.seoultech.ac.kr/service/board/rec": {
   "ok": true,
@@ -502,7 +502,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.catholic.ac.kr/ko/campuslife/notice_outside.do": {
   "ok": false,
@@ -538,7 +538,7 @@
    "kind": "page",
    "param": "pageIndex"
   },
-  "checkedAt": "2026-12-31"
+  "checkedAt": "2027-01-02"
  },
  "https://www.emons.co.kr/company/notice/notice_list.php": {
   "ok": false,
@@ -562,7 +562,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://parkseoboscholarship.org/26": {
   "ok": true,
@@ -570,7 +570,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.insulationkorea.co.kr/board/charity/board_list.php": {
   "ok": false,
@@ -586,7 +586,7 @@
    "kind": "page",
    "param": "page"
   },
-  "checkedAt": "2027-01-01"
+  "checkedAt": "2027-01-02"
  },
  "https://www.pknu.ac.kr/main/163?cd=10004": {
   "ok": false,
