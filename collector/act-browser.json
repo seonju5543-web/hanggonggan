@@ -223,8 +223,8 @@
   "tries": 2
  },
  "https://www.kookmin.ac.kr/user/kmuNews/notice/7/12765/view.do?currentPageNo=1": {
-  "at": "2026-12-26",
-  "tries": 1
+  "at": "2027-01-02",
+  "tries": 2
  },
  "https://blog.naver.com/mma9090/224533326306": {
   "at": "2026-12-29",
@@ -283,5 +283,66 @@
  "https://www.andong.go.kr/": {
   "at": "2027-01-01",
   "tries": 1
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465": {
+  "at": "2027-01-02",
+  "tries": 1,
+  "lines": [
+   "아동·청소년",
+   "활동구분",
+   "오프라인",
+   "우대 자격증",
+   "1. 활동기간: 2027년 1월 19일(화)~22일(금) ※반드시 4일 모두 신청",
+   "2. 봉사시간: 8시50분~16시50분, 중식제공 됨",
+   "※ 봉사 시작 전 OT진행으로 '8시50분'까지 도착 필수(시간엄수,지각할 경우 봉사시간에 반영)",
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3522152": {
+  "at": "2027-01-02",
+  "tries": 1,
+  "lines": [
+   "아동·청소년",
+   "활동구분",
+   "오프라인",
+   "우대 자격증",
+   "봉사자유형 : 성인"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://www.daejeonyouthportal.kr/content/CT_000000000531/cntPage.do?commonMenuNo=470_483": {
+  "at": "2027-01-02",
+  "tries": 1,
+  "lines": [
+   "대상 : 대전광역시를 주 생활권으로 하는 청년(만 18~39세)",
+   "※ 대전시 청년 정책, 홍보, 온라인 활동 등에 관심이 많은 자",
+   "※ 인스타그램, 유튜브, 블로그 중 개인 공개 계정을 1개 이상 가지고 있는 자",
+   "2개 분야 총 30명"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://www.saha.go.kr/startup/program/view.do?mId=0302000000&idx_select=255": {
+  "at": "2027-01-02",
+  "tries": 1,
+  "lines": [
+   "부산시 거주 청년 누구나"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
+ },
+ "https://young.busan.go.kr/policySupport/view.nm?menuCd=13&bizSid=SUP0000003184": {
+  "at": "2027-01-02",
+  "tries": 1,
+  "lines": [
+   "지원대상 : 부산시 거주 청년 누구나",
+   "상세정보",
+   "2026 사하구 청년메이커아카데미 「직접 만들고 채색하며 사하를 담다」 참여자 모집"
+  ],
+  "excludes": [],
+  "from": "브라우저 본문"
  }
 }

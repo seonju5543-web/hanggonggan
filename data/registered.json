@@ -26777,7 +26777,12 @@
    "noForm": "자동 등록(검수 전) 2026-11-26 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2026-11-26",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "교육기본시설/부속시설",
+     "url": "https://www.jnu.ac.kr/MainIntro/Institution/AttachedFac"
+    }
+   ],
    "sourceUrl": "https://www.jnu.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=5&bbsMode=view&page=1&key=71122&cate=8",
    "sourceKind": "auto"
   },
@@ -33869,7 +33874,12 @@
    "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2027-01-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "보훈.북한이탈주민보호_장학금 신청서 2026.12.30..hwp",
+     "url": "https://www.mju.ac.kr/bbs/mjukr/145/182784/download.do"
+    }
+   ],
    "sourceUrl": "https://www.mju.ac.kr/bbs/mjukr/145/238367/artclView.do",
    "sourceKind": "auto",
    "openDate": "2027-01-04",
@@ -34017,6 +34027,10 @@
     {
      "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
      "url": "https://www.inha.ac.kr/bbs/kr/8/42129/download.do"
+    },
+    {
+     "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+     "url": "https://www.inha.ac.kr/bbs/kr/8/42130/download.do"
     }
    ],
    "sourceUrl": "https://www.inha.ac.kr/bbs/kr/8/46636/artclView.do",
@@ -34549,6 +34563,10 @@
     {
      "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&A.pdf",
      "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=12119EC3068143249DF8075F0C46DDBB_.pdf&ogrfname=%5B%EB%B6%99%EC%9E%844%5D+%EC%A3%BC%EA%B1%B0%EC%A7%80%EC%9B%90%EC%9E%A5%ED%95%99%EC%83%9D%28%ED%8A%B9%ED%99%94%ED%98%95%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D+%EC%9E%85%EC%A3%BC%EC%9E%90%29+%EB%AA%A8%EC%A7%91+Q%26A.pdf"
+    },
+    {
+     "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&amp;A.pdf",
+     "url": "https://www.seoultech.ac.kr/hcm/bbs/bbs_download.jsp?fpath=%2Fstorage%2Fwww%2Fbbs%2F5233&fname=12119EC3068143249DF8075F0C46DDBB_.pdf&ogrfname=%5B%EB%B6%99%EC%9E%844%5D+%EC%A3%BC%EA%B1%B0%EC%A7%80%EC%9B%90%EC%9E%A5%ED%95%99%EC%83%9D%28%ED%8A%B9%ED%99%94%ED%98%95%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D+%EC%9E%85%EC%A3%BC%EC%9E%90%29+%EB%AA%A8%EC%A7%91+Q%26amp%3BA.pdf"
     }
    ],
    "sourceUrl": "https://www.seoultech.ac.kr/service/info/janghak/?do=commonview&searchtext=&searchtype=-1&nowpage=2&bnum=5233&bidx=898730&qidx=5233&cate=0&allboard=true&nowpage=2",
@@ -34785,6 +34803,10 @@
     {
      "name": "공문_붙임) 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
      "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233839/download.do"
+    },
+    {
+     "name": "공문_붙임) 2. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집 포스터_1.jpg",
+     "url": "https://www.konkuk.ac.kr/bbs/konkuk/235/1233838/download.do"
     }
    ],
    "sourceUrl": "https://www.konkuk.ac.kr/bbs/konkuk/235/1215889/artclView.do",
@@ -35107,7 +35129,16 @@
    "noForm": "자동 등록(검수 전) 2027-01-01 — 양식 스키마화는 검수 후 진행",
    "auto": true,
    "paidGate": "2027-01-01",
-   "attachments": [],
+   "attachments": [
+    {
+     "name": "_혜안재단_2027년도_제2기_장학생_모집_안내문.pdf",
+     "url": "https://portal.korea.ac.kr/ctt/bb/bulletin?encQS=jEJRSM5E4%2F8dNnWQHVMPnm5ipNa6s86pfhwWEYAEDiw%3D&fs=1"
+    },
+    {
+     "name": "_혜안재단_2027년도_제2기_장학생_지원서_및_제출_서류_양식.hwp",
+     "url": "https://portal.korea.ac.kr/ctt/bb/bulletin?encQS=jEJRSM5E4%2F8dNnWQHVMPnm5ipNa6s86pfhwWEYAEDiw%3D&fs=2"
+    }
+   ],
    "sourceUrl": "https://www.korea.ac.kr/ko/568/subview.do?enc=Zm5jdDF8QEB8JTJGcG9ydGFsQm9hcmQlMkZrbyUyRjMlMkYwMDAxMDAwMDAwMDAwMDM5NDYlMkZwb3J0YWxCb2FyZFZpZXcuZG8lM0ZzaXRlSWQlM0RrbyUyNnR5cGUlM0QlMjZpZCUzRCUyNmFydGljbGVJZCUzRCUyNnBhZ2UlM0QlMjZzdGFydERhdGUlM0QlMjZlbmREYXRlJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kV29yZCUzRCUyNg%3D%3D",
    "sourceKind": "auto",
    "eligibilityLines": [
