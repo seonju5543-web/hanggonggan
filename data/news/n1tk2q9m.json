@@ -1,37 +1,90 @@
 {
  "school": "이화여자대학교",
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": [
   {
    "title": "[회계팀] 2027학년도 1학기 법학전문대학원 신입생 예치금 납부 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368833&article.offset=0&articleLimit=10&no=325",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368833&article.offset=0&articleLimit=10&no=322",
    "postedAt": "2026-12-30",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2027-01-01",
+   "foundAt": "2027-01-02",
    "desc": "1. 예치금납부기간: 2027. 1. 4.(월) ~ 1. 5.(화) (납부가능시간 09:00 ~ 16:00)"
   },
   {
    "title": "[학부] 2026학년도 겨울 계절학기 개강 후 수강 취소기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=325",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368772&article.offset=0&articleLimit=10&no=322",
    "postedAt": "2026-12-28",
    "kind": "학사",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2027-01-01",
+   "foundAt": "2027-01-02",
    "desc": "2026 학년도 겨울 계절학기 개강 후 수강 취소 를 다음과 같이 안내하오니 유의하여 신청하시기 바랍니다 ."
   },
   {
    "title": "[학부] 2027년 2월 졸업의사 변경 기간 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=325",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368732&article.offset=0&articleLimit=10&no=322",
    "postedAt": "2026-12-24",
    "school": "이화여자대학교",
    "campus": "",
    "src": "ec6597da",
-   "foundAt": "2027-01-01",
+   "foundAt": "2027-01-02",
    "desc": "2026학년도 전기(2027년 2월) 학부 졸업의사와 관련하여 변경기간을 아래와 같이 안내하오니, 졸업 의사에 변경이 필요하신 분은 아래의 기간에 반드시 변경하시기 바랍니다."
+  },
+  {
+   "title": "[총무팀] 셔틀버스 신정(1/1) 운휴 안내",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368904&article.offset=0&articleLimit=10&no=320",
+   "postedAt": "2026-12-31",
+   "kind": "생활",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2027-01-02",
+   "desc": "안녕하세요, 총무팀입니다. 신정(1월 1일)에는 교내 셔틀버스를 운행하지 않음을 안내드립니다. 셔틀버스 이용에 불편이 없도록 아래 내용을 참고하여 주시기 바랍니다."
+  },
+  {
+   "title": "[조교모집] 2027-1학기 간호대학 수업조교B급 모집",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368880&article.offset=0&articleLimit=10&no=316",
+   "postedAt": "2026-12-31",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2027-01-02",
+   "desc": "간호대학에서 2027-1 학기 < 임상간호시뮬레이션 > 수업조교를 다음과 같이 모집합니다 . 관심 있는 학생들의 많은 지원 바랍니다 ."
+  },
+  {
+   "title": "[인재개발원] 26-겨울 [취업마스터] 방학 중 AI 강화 교육 안내(지금 바로 신청!)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368863&article.offset=0&articleLimit=10&no=314",
+   "postedAt": "2026-12-31",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2027-01-02",
+   "desc": "인재개발원 2026학년도 겨울 [취업마스터] 과정에서 \"방학 중 AI 강화\" 교육을 진행합니다."
+  },
+  {
+   "title": "[교직부] 2027학년도 1학기 교직부 A급 조교 모집(~1/11)",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368861&article.offset=0&articleLimit=10&no=313",
+   "postedAt": "2026-12-31",
+   "kind": "채용",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2027-01-02",
+   "desc": "1. 모집인원: A급 조교 0명 2. 지원자격 1) 2027학년도 1학기 정규등록 예정인 일반·전문·특수 대학원의 신입생 및 재학생"
+  },
+  {
+   "title": "[기계/일반경쟁]공과대학행정실/[대혁]교육 및 실습용 조립 PC 30대 구입",
+   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368860&article.offset=0&articleLimit=10&no=312",
+   "postedAt": "2026-12-31",
+   "school": "이화여자대학교",
+   "campus": "",
+   "src": "ec6597da",
+   "foundAt": "2027-01-02",
+   "desc": "나. 입찰참가자격 등록 마감: 2027년 1월 7일(목) 11:00, 나라장터(g2b.go.kr)"
   },
   {
    "title": "[학부] 영문 졸업증서 수여 관련 영문성명 확인 및 변경 안내",
@@ -42,59 +95,6 @@
    "src": "ec6597da",
    "foundAt": "2027-01-01",
    "desc": "2026 학년도 전기 (2027 년 2월) 졸업생 대상으로 배부될 영문 졸업증서의 영문성명은 학적상 영문성명과 동일하게 반영되므로, 졸업예정자는 아래와 같이 기간 내 반드시 영문성명 확인 및 변경을 완료해 주시기…"
-  },
-  {
-   "title": "[총무팀] 셔틀버스 신정(1/1) 운휴 안내",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368904&article.offset=0&articleLimit=10&no=323",
-   "postedAt": "2026-12-31",
-   "kind": "생활",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2027-01-01",
-   "desc": "안녕하세요, 총무팀입니다. 신정(1월 1일)에는 교내 셔틀버스를 운행하지 않음을 안내드립니다. 셔틀버스 이용에 불편이 없도록 아래 내용을 참고하여 주시기 바랍니다."
-  },
-  {
-   "title": "[조교모집] 2027-1학기 간호대학 수업조교B급 모집",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368880&article.offset=0&articleLimit=10&no=319",
-   "postedAt": "2026-12-31",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2027-01-01",
-   "desc": "간호대학에서 2027-1 학기 < 임상간호시뮬레이션 > 수업조교를 다음과 같이 모집합니다 . 관심 있는 학생들의 많은 지원 바랍니다 ."
-  },
-  {
-   "title": "[인재개발원] 26-겨울 [취업마스터] 방학 중 AI 강화 교육 안내(지금 바로 신청!)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368863&article.offset=0&articleLimit=10&no=317",
-   "postedAt": "2026-12-31",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2027-01-01",
-   "desc": "인재개발원 2026학년도 겨울 [취업마스터] 과정에서 \"방학 중 AI 강화\" 교육을 진행합니다."
-  },
-  {
-   "title": "[교직부] 2027학년도 1학기 교직부 A급 조교 모집(~1/11)",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368861&article.offset=0&articleLimit=10&no=316",
-   "postedAt": "2026-12-31",
-   "kind": "채용",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2027-01-01",
-   "desc": "1. 모집인원: A급 조교 0명 2. 지원자격 1) 2027학년도 1학기 정규등록 예정인 일반·전문·특수 대학원의 신입생 및 재학생"
-  },
-  {
-   "title": "[기계/일반경쟁]공과대학행정실/[대혁]교육 및 실습용 조립 PC 30대 구입",
-   "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368860&article.offset=0&articleLimit=10&no=315",
-   "postedAt": "2026-12-31",
-   "school": "이화여자대학교",
-   "campus": "",
-   "src": "ec6597da",
-   "foundAt": "2027-01-01",
-   "desc": "나. 입찰참가자격 등록 마감: 2027년 1월 7일(목) 11:00, 나라장터(g2b.go.kr)"
   },
   {
    "title": "[조교모집] 2027-1학기 간호대학 실습실 조교A, B급 모집",
