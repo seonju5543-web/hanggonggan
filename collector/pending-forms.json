@@ -1895,6 +1895,40 @@
    "added": "2027-01-02",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-bbssc58945085artclviewdo",
+   "name": "일반공지 2027년도 유한재단 장학생 선발 안내 신촌/국제",
+   "target": "일반공지 2027년도 유한재단 장학생 선발 안내 신촌/",
+   "added": "2027-01-02",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-bbssc58945071artclviewdo",
+   "name": "일반공지 2027학년도 1학기 성련장학재단 장학생 추천 안내 신촌/국제",
+   "target": "일반공지 2027학년도 1학기 성련장학재단 장학생 추천",
+   "added": "2027-01-02",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-otice06doarticleno142999",
+   "name": "2027년도 (재)부산진구장학생 장학생 선발 안내",
+   "target": "2027년도 (재)부산진구장학생 장학생 선발 안내",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
+  },
+  {
+   "id": "auto-kuk2351215339artclviewdo",
+   "name": "[교외][생활비] 2027년도 (재)혜안재단 제2기 장학생 선발 안내",
+   "target": "2027년도 (재)혜안재단 제2기 장학생 선발 안내",
+   "added": "2027-01-02",
+   "fetched": true,
+   "schematized": false
   }
  ]
 }
