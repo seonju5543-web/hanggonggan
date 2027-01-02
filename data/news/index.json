@@ -3,12 +3,12 @@
  "updatedAt": "2027-01-02",
  "schools": 45,
  "files": {
-  "성균관대학교": {
-   "file": "n1x6ubj9.json",
-   "count": 40
-  },
   "이화여자대학교": {
    "file": "n1tk2q9m.json",
+   "count": 40
+  },
+  "성균관대학교": {
+   "file": "n1x6ubj9.json",
    "count": 40
   },
   "영남대학교": {
