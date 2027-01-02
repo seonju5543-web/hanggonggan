@@ -1237,17 +1237,6 @@
   ],
   "auto-278bnum5233cate0qidx5233": [
    {
-    "file": "auto-278bnum5233cate0qidx5233/1-_붙임1_2027학년도_1학기_어의장학생_선발_안내문.pdf",
-    "name": "(붙임1) 2027학년도 1학기 어의장학생 선발 안내문.hwpx",
-    "pages": 2,
-    "bytes": 139142,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "2c535a179252573f",
-    "at": "2027-01-02"
-   },
-   {
     "file": "auto-278bnum5233cate0qidx5233/2-_붙임3_2027학년도_1학기_Seoultech_가족장학금_선발_안내문.pdf",
     "name": "(붙임3) 2027학년도 1학기 Seoultech 가족장학금 선발 안내문.hwp",
     "pages": 2,
@@ -1659,6 +1648,13 @@
    "at": "2027-01-02",
    "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
    "mk": 4
+  },
+  "auto-278bnum5233cate0qidx5233|(붙임1) 2027학년도 1학기 어의장학생 선발 안내문.hwpx": {
+   "at": "2027-01-02",
+   "verdict": "broken",
+   "mk": 4,
+   "srcHash": "2c535a179252573f",
+   "review": true
   }
  }
 }
