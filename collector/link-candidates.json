@@ -893,6 +893,49 @@
    "source": "search",
    "by": "Claude 정기 세션 (2027-01-01 · 이 컴퓨터에서 열리지 않아 후보로)",
    "addedAt": "2027-01-01"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700605001"
+   },
+   "also": [
+    "2700605002",
+    "2700605003"
+   ],
+   "url": "https://www.suyeong.go.kr/janghak/board/view.suyeong?boardId=BBS_0000140&menuCd=DOM_000002802001000000&startPage=1&dataSid=380744",
+   "title": "★2027년 (재)수영구장학재단 장학생 선발 계획 공고",
+   "source": "data",
+   "by": "Claude 정기 세션",
+   "addedAt": "2027-01-02",
+   "note": "수집 로봇이 재단 게시판에서 읽어 둔 글(data/external.json · 12-11 · 첨부 「2027년도수영구장학재단장학생선발계획공고문.pdf」가 재단 목록의 파일 이름과 같음) — 이 컴퓨터에선 502·503 이라 세션이 직접 열지 못함"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2704065001"
+   },
+   "url": "https://www.emons.co.kr/introduce/introduce07.php",
+   "title": "2027 에몬스 장학생 [19기] 모집",
+   "source": "search",
+   "by": "Claude 정기 세션",
+   "addedAt": "2027-01-02",
+   "note": "세션이 새 요청으로 열어 이 쪽에 제목 「2027 에몬스 장학생 [19기] 모집」·접수 2026-12-14~2027-01-08 이 있음을 확인 — 재단 목록의 home 과 같은 주소라 linkFix 는 받지 않는다(화면 글자가 「재단 홈페이지」로 남아 있음)"
+  },
+  {
+   "target": {
+    "ds": "kosaf",
+    "key": "2700048001"
+   },
+   "also": [
+    "2700048003",
+    "2700048005"
+   ],
+   "board": "https://www.hadong.go.kr/02953/02966.web",
+   "source": "search",
+   "by": "Claude 정기 세션",
+   "addedAt": "2027-01-02",
+   "note": "하동군청 안 장학재단 공지사항(네이버 검색 결과) — 이 컴퓨터에선 502 라 열지 못함"
   }
  ]
 }
