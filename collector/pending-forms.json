@@ -1953,6 +1953,24 @@
    "added": "2027-01-02",
    "fetched": true,
    "schematized": false
+  },
+  {
+   "id": "auto-ent2431276758artclviewdo",
+   "name": "[서울][교외] 2027학년도 오뚜기함태호재단 장학생 모집(경영학과)(~1/5)",
+   "target": "2027학년도 오뚜기함태호재단 장학생 모집(경영학과)(",
+   "added": "2027-01-02",
+   "fetched": true,
+   "schematized": false
+  },
+  {
+   "id": "auto-tegory1moddocumentuid450",
+   "name": "(~2027.01.15.) 2027년도 상반기 사단법인 위드다문화 장학생 모집 안내",
+   "target": "(~2027.01.15.) 2027년도 상반기 사단법인",
+   "added": "2027-01-02",
+   "fetched": false,
+   "schematized": false,
+   "tries": 1,
+   "lastTryAt": "2027-01-02"
   }
  ]
 }

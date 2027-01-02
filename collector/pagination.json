@@ -180,11 +180,7 @@
   "checkedAt": "2026-09-30"
  },
  "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=100&CONTENTS_NO=5&P_TAB_NO=5": {
-  "ok": true,
-  "way": {
-   "kind": "page",
-   "param": "pageNo"
-  },
+  "ok": false,
   "checkedAt": "2027-01-02"
  },
  "https://www.smu.ac.kr/kor/life/notice.do": {
