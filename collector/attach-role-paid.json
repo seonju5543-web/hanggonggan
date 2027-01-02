@@ -75,6 +75,44 @@
     "evidence": "「2027 우양재단 마루·나래·다솜 신규 장학생 모집(~1/15)」 포스터에 「접수일정」「지원자격」「지원내용」「접수방법」 안내가 있고 학생이 채우는 빈칸이나 서명란은 없음"
    },
    "role": "notice"
+  },
+  "auto-5menuid100ptabno5siteno2-1xcyce8|2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf": {
+   "id": "auto-5menuid100ptabno5siteno2-1xcyce8",
+   "name": "2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf",
+   "hash": "367cb0ecc21a4535",
+   "file": "form-voor0j-1.pdf",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0865,
+   "at": "2027-01-02",
+   "a": {
+    "role": "notice",
+    "evidence": "「2027 14th Scholarship Selection Announcement by the INSULATIONKOREA Dream Foundation」, 「ㅇ Eligibility」, 「ㅇ Required Documents (Issued within the Application Period)」 — 신청서는 웹사이트에서 내려받도록 안내만 하고, 파일 안에 빈칸·서명란이 있는 서식은 없음"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "「2027 14th Scholarship Selection Announcement」, 「Eligibility」, 「Application Period: From Monday, December 28, 2026, to Monday, January 4, 2027」, 「Required Documents」 — 서식 본문 없이 신청서는 웹사이트에서 내려받으라고 안내만 함"
+   },
+   "role": "notice"
+  },
+  "auto-krbbskr846636artclviewdo|[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg": {
+   "id": "auto-krbbskr846636artclviewdo",
+   "name": "[붙임1] 2027년 우양재단 신규 장학생 모집 홍보 포스터.jpg",
+   "hash": "5edd6f287646bdc1",
+   "file": "form-1k2rpr-4.jpg",
+   "tries": 0,
+   "done": true,
+   "usd": 0.0355,
+   "at": "2027-01-02",
+   "a": {
+    "role": "notice",
+    "evidence": "「신규 장학생 모집(~1/15)」, 「지원자격」, 「접수일정」, 「접수방법」 등 안내 중심의 홍보 포스터"
+   },
+   "b": {
+    "role": "notice",
+    "evidence": "포스터 제목 「2027 우양재단 마루·나래·다솜 신규 장학생 모집(~1/15)」과 안내 항목 「접수일정」「지원자격」「지원내용」「접수방법」. 이름·학번 빈칸이나 서명란 없음."
+   },
+   "role": "notice"
   }
  }
 }
