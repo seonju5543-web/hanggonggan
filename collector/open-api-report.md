@@ -11,10 +11,10 @@
     - 180011 · 2027년 ICT 학점연계 프로젝트 인턴십 참여 기업  → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011(2)
     - 180004 · [강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004(2) · biz_gdnc_url=http://www.gdhaenaem.com/?c=169(1)
     - 177721 · 27년 창업지원사업대비 IR피칭 역량강화 무료특강(비대 → https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721 · 살핀 칸: detl_pg_url=https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=177721(2)
-- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 436 · 상한 15건 초과 43 · 마감 지남 4 · 같은 글 2
+- ✅ **1365 봉사참여정보** — 받은 행 500 · 실은 글 **15** · 상세 내용 15/15건 · 버림: 대학생·청년 대상 아님 440 · 상한 15건 초과 43 · 같은 글 2
   - 자격 줄 있는 글 11/15 · 원문 안내 있는 글 15/15
   - 첫 행 칸: `actBeginTm, actEndTm, actPlace, adultPosblAt, gugunCd, nanmmbyNm, noticeBgnde, noticeEndde, progrmBgnde, progrmEndde, progrmRegistNo, progrmSj, progrmSttusSe, sidoCd, srvcClCode, url, yngbgsPosblAt`
-  - 코드 칸 값(첫 세 행): gugunCd=3120000|3700000|3540000 · sidoCd=6110000|6310000|6280000
+  - 코드 칸 값(첫 세 행): gugunCd=3940000|3940000|3090000 · sidoCd=6410000|6410000|6110000
   - 대외활동 · 아름다운가게 기부캠페인 서포터즈 1명 모집(장소:산격청사/1/4~8 매일 가능하신분) (~2027-01-03) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3565506
   - 대외활동 · (대학생,대학원생만)2027년 겨울방학 과학교실 3기 자원봉사자 모집(※4일 모두 가능자, 교육봉사 아님) (~2027-01-04) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3560465
   - 대외활동 · (성인/대학생)평택시 다함께 돌봄센터4호점 놀이 및 학습지도 자원봉사자 모집 (~2027-01-05) — https://1365.go.kr/vols/P9210/partcptn/timeCptn.do?type=show&progrmRegistNo=3546516
@@ -60,18 +60,18 @@
     - 20260928005400113612 · 문화예술 연수단원 지원사업 → https://arko.or.kr/board/view/4053?cid=1811182 · 살핀 칸: aplyUrlAddr=https://www.arko.or.kr/main/arko(1·확인 로봇이 문제로 확정) · refUrlAddr1=https://arko.or.kr/board/view/4053?cid=1811182(2·확인 로봇이 문제로 확정)
     - 20260714005400113259 · 청년도약 인재양성 부트캠프 → https://blog.naver.com/we_are_youth/224324345256 · 살핀 칸: aplyUrlAddr=https://www.nais.or.kr/member/login(1) · refUrlAddr1=https://www.nais.or.kr/(0) · refUrlAddr2=https://blog.naver.com/we_are_youth/224324345256(2)
     - 20261229005400215142 · 청년 서포터즈 운영 → https://www.daejeonyouthportal.kr/content/CT_000000000531/cntPage.do?commonMenuNo=470_483 · 살핀 칸: aplyUrlAddr=https://www.daejeonyouthportal.kr/content/CT_000000000531/cntPage.do?commonMenuNo=470_483(1) · refUrlAddr1=https://www.daejeonyouthportal.kr/content/CT_000000000531/cntPage.do?commonMenuNo=470_483(1)
-    - 20261228005400215112 · 문화콘텐츠 아카데미 운영 → https://www.jcon.or.kr/board/post/list.do?boardUid=2c968083a0a93c9501a0b21a23340313&menuUid=2c968084a0a36bd301a0a38aa1dc006a · 살핀 칸: refUrlAddr1=https://www.jcon.or.kr/(0) · refUrlAddr2=https://www.jcon.or.kr/board/post/list.do?boardUid=2c968083a0a93c9501a0b21a23340313&menuUid=2c968084a0a36bd301a0a38aa1dc006a(1)
-    - 20261228005400215106 · 전북형 신기술 콘텐츠 융복합 아카데미 조성 → https://www.jcon.or.kr/ · 살핀 칸: refUrlAddr1=https://www.jcon.or.kr/(0)
+    - 20261228005400215112 · 문화콘텐츠 아카데미 운영 → https://www.jcon.or.kr/board/post/list.do?boardUid=2c968083a0a93c9501a0b21a23340313&menuUid=2c968084a0a36bd301a0a38aa1dc006a · 살핀 칸: refUrlAddr1=https://www.jcon.or.kr/(0·확인 로봇이 문제로 확정) · refUrlAddr2=https://www.jcon.or.kr/board/post/list.do?boardUid=2c968083a0a93c9501a0b21a23340313&menuUid=2c968084a0a36bd301a0a38aa1dc006a(1)
+    - 20261228005400215106 · 전북형 신기술 콘텐츠 융복합 아카데미 조성 → https://www.jcon.or.kr/ · 살핀 칸: refUrlAddr1=https://www.jcon.or.kr/(0·확인 로봇이 문제로 확정)
     - 20261101005400214673 · 글로벌 AI로봇 해커톤 개최 지원 → https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do · 살핀 칸: aplyUrlAddr=https://www.daegu.go.kr/YouthPolicy/index.do(0) · refUrlAddr1=https://www.kaae.kr/(0) · refUrlAddr2=https://www.daegu.go.kr/YouthPolicy/index.do?menu_id=00939131&menu_link=/front/youthpolicy/selectYouthpolicy.do(1)
     - 20261031005400214665 · 경기북부 청년 서포터즈 운영 → https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81 · 살핀 칸: refUrlAddr1=https://youth.gg.go.kr/gg/intro/youth-policy-law-test.do?mode=view&articleNo=9015&title=%EA%B2%BD%EA%B8%B0%EB%B6%81%EB%B6%80+%EC%B2%AD%EB%85%84+%EC%84%9C%ED%8F%AC%ED%84%B0%EC%A6%88+%EC%9A%B4%EC%98%81(2)
     - 20261030005400214645 · 청년 AI 아카데미 → https://www.saha.go.kr/startup/program/view.do?mId=0302000000&idx_select=255 · 살핀 칸: aplyUrlAddr=https://www.saha.go.kr/startup/program/view.do?mId=0302000000&idx_select=255(1) · refUrlAddr1=https://www.saha.go.kr/startup/main.do(0) · refUrlAddr2=https://young.busan.go.kr/policySupport/view.nm?menuCd=13&bizSid=SUP0000003954(1)
     - 20261030005400214641 · 청년 메이커 아카데미 → https://young.busan.go.kr/policySupport/view.nm?menuCd=13&bizSid=SUP0000003184 · 살핀 칸: refUrlAddr1=https://www.saha.go.kr/startup/main.do(0) · refUrlAddr2=https://young.busan.go.kr/policySupport/view.nm?menuCd=13&bizSid=SUP0000003184(1)
     - 20261030005400214623 · GH 청춘 빌드업 창업 공모전 개최 → https://www.gh.or.kr/gh/press-release.do?mode=view&articleNo=64641&article.offset=0&articleLimit=10 · 살핀 칸: refUrlAddr1=https://www.gh.or.kr/(0) · refUrlAddr2=https://www.gh.or.kr/gh/press-release.do?mode=view&articleNo=64641&article.offset=0&articleLimit=10(2)
-    - 20261029005400214556 · 구미청년 지역정착 인턴십 지원사업 → https://www.gumi.go.kr/ · 살핀 칸: refUrlAddr1=https://www.gumi.go.kr/(0)
+    - 20261029005400214556 · 구미청년 지역정착 인턴십 지원사업 → https://www.gumi.go.kr/ · 살핀 칸: refUrlAddr1=https://www.gumi.go.kr/(0·확인 로봇이 문제로 확정)
     - 20261029005400214546 · 지역기업 인턴십 지원사업 → https://www.andong.go.kr/ · 살핀 칸: refUrlAddr1=https://www.andong.go.kr/(0) · refUrlAddr2=https://www.andongjob.kr/(0)
-    - 20261029005400214533 · 포항국제청년캠프 → https://www.pohang.go.kr/ · 살핀 칸: refUrlAddr1=https://www.pohang.go.kr/(0)
-    - 20261029005400214514 · 청년 행정인턴 체험연수 → https://www.pohang.go.kr/economy/contents.do?mid=0105010000 · 살핀 칸: refUrlAddr1=https://www.pohang.go.kr/(0) · refUrlAddr2=https://www.pohang.go.kr/economy/contents.do?mid=0105010000(1)
+    - 20261029005400214533 · 포항국제청년캠프 → https://www.pohang.go.kr/ · 살핀 칸: refUrlAddr1=https://www.pohang.go.kr/(0·확인 로봇이 문제로 확정)
+    - 20261029005400214514 · 청년 행정인턴 체험연수 → https://www.pohang.go.kr/economy/contents.do?mid=0105010000 · 살핀 칸: refUrlAddr1=https://www.pohang.go.kr/(0·확인 로봇이 문제로 확정) · refUrlAddr2=https://www.pohang.go.kr/economy/contents.do?mid=0105010000(1)
 
-data/activities.json — API 글 38 → **41건** (전체 220건)
+data/activities.json — API 글 41 → **41건** (전체 220건)
 
 > 열쇠·출처 설명: `collector/open-api.mjs` 머리말 · 바꾸는 규칙: `collector/open-api-map.mjs` · 설계: `docs/designs/external-sources.md` §10

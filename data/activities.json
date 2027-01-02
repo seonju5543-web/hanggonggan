@@ -1204,6 +1204,9 @@
     "도내 어린이·청소년들에게 문화콘텐츠 체험교육을 제공하여 미래의 직업으로 꿈꾸고 계획할 수 있도록 지원"
    ],
    "detailsV": 7,
+   "avoidUrls": [
+    "https://www.jcon.or.kr/"
+   ],
    "foundAt": "2027-01-01",
    "seenAt": "2027-01-02",
    "excerptsAt": "2027-01-02"
@@ -1235,6 +1238,9 @@
     "글로벌 경쟁력을 갖춘 신기술 콘텐츠 현장 실무형 교육을 통한 콘텐츠 전문인력 양성 및 도내 콘텐츠기업 양질의 인력 확보"
    ],
    "detailsV": 7,
+   "avoidUrls": [
+    "https://www.jcon.or.kr/"
+   ],
    "foundAt": "2027-01-01",
    "seenAt": "2027-01-02",
    "excerptsAt": "2027-01-02"
@@ -1411,6 +1417,9 @@
     "지역 청년 타지역 이탈 방지 및 지역정착 유도"
    ],
    "detailsV": 7,
+   "avoidUrls": [
+    "https://www.gumi.go.kr/"
+   ],
    "foundAt": "2027-01-01",
    "seenAt": "2027-01-02",
    "excerptsAt": "2027-01-02"
@@ -1465,6 +1474,9 @@
     "국제청년캠프 개최로 다양한 문화체험 및 청년 글로벌 마인드 함양"
    ],
    "detailsV": 7,
+   "avoidUrls": [
+    "https://www.pohang.go.kr/"
+   ],
    "foundAt": "2027-01-01",
    "seenAt": "2027-01-02",
    "excerptsAt": "2027-01-02"
@@ -1490,6 +1502,9 @@
     "방학기간 행정업무 체험 및 직업능력 향상 기회 제공으로 청년실업 해소"
    ],
    "detailsV": 7,
+   "avoidUrls": [
+    "https://www.pohang.go.kr/"
+   ],
    "foundAt": "2027-01-01",
    "seenAt": "2027-01-02",
    "excerptsAt": "2027-01-02"
