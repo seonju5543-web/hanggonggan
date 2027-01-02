@@ -868,3 +868,11 @@ form-bdtg45-3.hwp	[장학] 2027학년도 1학기 나눔 장학(기초생활수�
 form-bdtg45-4.hwp	[장학] 2027학년도 1학기 나눔 장학(기초생활수급자, 차상위) 신청 안내(신편입생, 재입학생)	[신청서] 나눔 학비감면(차상위계층).hwp	110080
 form-bdtg45-5.pdf	[장학] 2027학년도 1학기 나눔 장학(기초생활수급자, 차상위) 신청 안내(신편입생, 재입학생)	[학생용] KNOU 학사정보 시스템 모바일 매뉴얼_교내장학신청.pdf	6100654
 form-bdtg45-6.hwp	[장학] 2027학년도 1학기 나눔 장학(기초생활수급자, 차상위) 신청 안내(신편입생, 재입학생)	[참고용] 지역대학 주소 및 전화번호.hwp	161280
+form-1k148z-1.pdf	2027학년도 상반기 위드다문화 장학생 선발 공고	1. 위드다문화 장학사업 규정.pdf	91337	auto-5menuid100ptabno5siteno2-09e95lu
+form-1k148z-2.hwp	2027학년도 상반기 위드다문화 장학생 선발 공고	2. 위드다문화 장학사업 지원 신청서.hwp	1175552	auto-5menuid100ptabno5siteno2-09e95lu
+form-1k148z-3.pdf	2027학년도 상반기 위드다문화 장학생 선발 공고	3. 위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf	155216	auto-5menuid100ptabno5siteno2-09e95lu
+form-1ftc27-1.hwp	(홍보) 사회복지법인 백암복지재단 2027년 주거지원장학생 모집 공고(~2027/1/3(일)까지)	[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp	89088	auto-730bnum5233cate0qidx5233
+form-1ftc27-2.pdf	(홍보) 사회복지법인 백암복지재단 2027년 주거지원장학생 모집 공고(~2027/1/3(일)까지)	[붙임2] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf	2881200	auto-730bnum5233cate0qidx5233
+form-1fnt3j-1.pdf	(통정시 신청, 2026. 12. 30.~2027.1. 13.) 2027. 1학기 어의 및 가족장학금 신청 안내	(붙임2) 어의장학금 신청 매뉴얼.pdf	1230571	auto-278bnum5233cate0qidx5233
+form-1fnt3j-2.pdf	(통정시 신청, 2026. 12. 30.~2027.1. 13.) 2027. 1학기 어의 및 가족장학금 신청 안내	(붙임4) Seoultech 가족장학금 신청 매뉴얼.pdf	1313750	auto-278bnum5233cate0qidx5233
+form-voor0j-1.pdf	2027년 제14회 인슐레이션코리아 드림재단 장학생 선발	2027 Scholarship Selection Announcement by the Insulation Korea Dream Foundation(영문).pdf	1332396	auto-5menuid100ptabno5siteno2-1xcyce8

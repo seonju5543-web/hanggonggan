@@ -18,16 +18,16 @@
   "n": 3
  },
  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).hwpx": {
-  "at": "2026-12-30",
+  "at": "2027-01-02",
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.korea.kr/common/download.do?fileId=198598711&tblKey=GMN",
-  "n": 11
+  "n": 12
  },
  "act-0smro3b|화학사고 초동대응 현장지원 서비스 공공 인공지능 대전환 경진대회서 우수상(보도자료)(안전원 11.29).pdf": {
-  "at": "2026-12-30",
+  "at": "2027-01-02",
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.korea.kr/common/download.do?fileId=198598712&tblKey=GMN",
-  "n": 11
+  "n": 12
  },
  "act-0kzq27b|개벽장학회 청소년해외탐방(세부일정 홈페이지).hwp": {
   "at": "2026-12-21",
@@ -54,10 +54,10 @@
   "n": 1
  },
  "act-0gmioxt|붙임2. 2026학년도 현장실습 지원금 FAQ.pdf": {
-  "at": "2026-12-30",
+  "at": "2027-01-02",
   "why": "스크립트 주소를 못 풀었음",
   "url": "javascript:fileDown('HP.BRD.UPLOAD', '21593', '2'); return false;",
-  "n": 5
+  "n": 6
  },
  "auto-5menuid100ptabno5siteno2-0wucgq1|붙임5. 부정근로방지 안내 자료.pdf": {
   "at": "2026-12-22",
@@ -117,6 +117,48 @@
   "at": "2027-01-02",
   "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
   "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381433&attachNo=339066",
+  "n": 1
+ },
+ "auto-larshipdoarticleno381371|(양식)국제대학원_근로장학생_지원서.hwpx": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381371&attachNo=339001",
+  "n": 1
+ },
+ "auto-tegory1moddocumentuid453|2027-조준장학재단-장학생-지원서.docx": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=453&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file2",
+  "n": 1
+ },
+ "auto-larshipdoarticleno381433|3. 혜안재단 2027년도 제2기 장학생 지원서 및 제출 서류 양식.hwpx": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381433&attachNo=339067",
+  "n": 1
+ },
+ "auto-larshipdoarticleno381447|[서식]2027년 상반기 굿패밀리 복지재단 장학생 신청서.hwp": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=381447&attachNo=339100",
+  "n": 1
+ },
+ "auto-tegory1moddocumentuid451|붙임3-백암복지재단-주거지원장학생-신청-서류.hwp": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://student.snu.ac.kr/%ec%86%8c%ec%8b%9d%c2%b7%ec%95%8c%eb%a6%bc/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/?mod=document&category1=%EC%9E%A5%ED%95%99%EA%B3%B5%EC%A7%80&pageNo=2&uid=451&action=kboard_file_download&kboard-file-download-nonce=02789e6c73&file=file3",
+  "n": 1
+ },
+ "auto-larshipdoarticleno379831|2027년 1학기 1차 국가근로장학금 학생신청 방법(모바일앱).pdf": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337472",
+  "n": 1
+ },
+ "auto-larshipdoarticleno379831|2027년 1학기 1차 국가근로장학금 학생신청 방법(홈페이지).pdf": {
+  "at": "2027-01-02",
+  "why": "TypeError · fetch failed · UND_ERR_CONNECT_TIMEOUT",
+  "url": "https://www.ajou.ac.kr/kr/ajou/notice_scholarship.do?mode=file-download&articleNo=379831&attachNo=337474",
   "n": 1
  }
 }

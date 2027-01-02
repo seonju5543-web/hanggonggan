@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": {
   "auto-3bnum57138cate0qidx57138": [
    {
@@ -139,6 +139,16 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-18"
+   },
+   {
+    "file": "act-1v5lenh/2-2._활동내용_증빙자료.pdf",
+    "name": "2. 활동내용 증빙자료.hwp",
+    "pages": 2,
+    "bytes": 71557,
+    "srcBytes": 32768,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
    }
   ],
   "act-0sgttby": [
@@ -185,6 +195,16 @@
     "from": "원본 그대로 변환",
     "fonts": "ko-nanum-1",
     "at": "2026-12-19"
+   },
+   {
+    "file": "auto-amepagescholarshipnotice-0l175ha/2-총장_추천서_양식_.pdf",
+    "name": "총장_추천서(양식).hwp",
+    "pages": 2,
+    "bytes": 42040,
+    "srcBytes": 33280,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
    }
   ],
   "auto-5menuid100ptabno5siteno2-0dpwe9k": [
@@ -456,6 +476,174 @@
     "fonts": "ko-nanum-1",
     "at": "2027-01-01"
    }
+  ],
+  "auto-krbbskr846636artclviewdo": [
+   {
+    "file": "auto-krbbskr846636artclviewdo/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+    "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 572912,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-krbbskr846636artclviewdo/2-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+    "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 586913,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-krbbskr846636artclviewdo/3-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+    "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 568615,
+    "srcBytes": 120320,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-284bnum5233cate0qidx5233": [
+   {
+    "file": "auto-284bnum5233cate0qidx5233/1-_붙임2-1_2027년_마루_장학생_신청서.pdf",
+    "name": "[붙임2-1] 2027년 마루 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 572912,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-284bnum5233cate0qidx5233/2-_붙임2-3_2027년_다솜_장학생_신청서.pdf",
+    "name": "[붙임2-3] 2027년 다솜 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 568615,
+    "srcBytes": 120320,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-284bnum5233cate0qidx5233/3-_붙임2-2_2027년_나래_장학생_신청서.pdf",
+    "name": "[붙임2-2] 2027년 나래 장학생 신청서.hwp",
+    "pages": 10,
+    "bytes": 586913,
+    "srcBytes": 117760,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-730bnum5233cate0qidx5233": [
+   {
+    "file": "auto-730bnum5233cate0qidx5233/1-_붙임3_백암복지재단_주거지원장학생_신청_서류.pdf",
+    "name": "[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp",
+    "pages": 9,
+    "bytes": 297847,
+    "srcBytes": 89088,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-kuk2351215890artclviewdo": [
+   {
+    "file": "auto-kuk2351215890artclviewdo/1-메일_붙임_3._혜안재단_2027년도_제2기_장학생_지원서_및_제출_서류_양식.pdf",
+    "name": "메일_붙임) 3. 혜안재단 2027년도 제2기 장학생 지원서 및 제출 서류 양식.hwpx",
+    "pages": 8,
+    "bytes": 350214,
+    "srcBytes": 71469,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-pnoticedoarticleno368802": [
+   {
+    "file": "auto-pnoticedoarticleno368802/1-유한재단_장학사업_서식.pdf",
+    "name": "유한재단 장학사업 서식.docx",
+    "pages": 12,
+    "bytes": 345010,
+    "srcBytes": 44848,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-09e95lu": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-09e95lu/1-2._위드다문화_장학사업_지원_신청서.pdf",
+    "name": "2. 위드다문화 장학사업 지원 신청서.hwp",
+    "pages": 4,
+    "bytes": 87430,
+    "srcBytes": 1175552,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-5menuid100ptabno5siteno2-09e95lu/2-3._위드다문화_장학사업_개인정보_수집이용제공_동의서.pdf",
+    "name": "3. 위드다문화 장학사업 개인정보 수집이용제공 동의서.pdf",
+    "pages": 1,
+    "bytes": 155216,
+    "srcBytes": 155216,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-leno279169srcategoryid22": [
+   {
+    "file": "auto-leno279169srcategoryid22/1-장학금_신청서_이름_.pdf",
+    "name": "장학금 신청서(이름).hwp",
+    "pages": 2,
+    "bytes": 101158,
+    "srcBytes": 151040,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-sknou51826399artclviewdo": [
+   {
+    "file": "auto-sknou51826399artclviewdo/1-_신청서_교육보호대상자_학비감면.pdf",
+    "name": "[신청서] 교육보호대상자 학비감면.hwp",
+    "pages": 1,
+    "bytes": 159086,
+    "srcBytes": 111616,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-sknou51826398artclviewdo": [
+   {
+    "file": "auto-sknou51826398artclviewdo/1-_신청서_나눔_학비감면_기초생활수급자_.pdf",
+    "name": "[신청서] 나눔 학비감면(기초생활수급자).hwp",
+    "pages": 1,
+    "bytes": 157190,
+    "srcBytes": 182784,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-sknou51826398artclviewdo/2-_신청서_나눔_학비감면_차상위계층_.pdf",
+    "name": "[신청서] 나눔 학비감면(차상위계층).hwp",
+    "pages": 2,
+    "bytes": 196459,
+    "srcBytes": 110080,
+    "from": "원본 그대로 변환",
+    "fonts": "ko-nanum-1",
+    "at": "2027-01-02"
+   }
   ]
  },
  "roles": {
@@ -466,7 +654,8 @@
    "02_HUFS_Leader_장학금_지원_서류(학생_제출용).docx": "form"
   },
   "auto-amepagescholarshipnotice-0l175ha": {
-   "신상카드-2027.hwp": "form"
+   "신상카드-2027.hwp": "form",
+   "총장_추천서(양식).hwp": "form"
   },
   "auto-5menuid100ptabno5siteno2-06910qc": {
    "붙임4. 국가근로장학생 포기서 양식(26-동계).hwp": "form"
@@ -480,6 +669,12 @@
   "auto-pnoticedoarticleno368890": {
    "중국 산둥성 정부 우호도시 유학생 장학금 지원 추천자 선발(작성서식).hwpx": "form"
   },
+  "auto-730bnum5233cate0qidx5233": {
+   "[붙임3] 백암복지재단 주거지원장학생 신청 서류.hwp": "form"
+  },
+  "auto-pnoticedoarticleno368802": {
+   "유한재단 장학사업 서식.docx": "form"
+  },
   "act-0zzjgjy": {
    "20261228_서식_2026부복수전공이수수기공모_제출양식.hwpx": "form"
   },
@@ -488,6 +683,9 @@
   },
   "act-1dloum1": {
    "(양식) 해외파견 승인서.hwp": "form"
+  },
+  "act-1v5lenh": {
+   "2. 활동내용 증빙자료.hwp": "form"
   },
   "act-0sgttby": {
    "이력서.2027.v1.hwp": "form"

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": {
   "auto-amepagescholarshipnotice-1h5dt8m": [
    {
@@ -716,31 +716,6 @@
     "at": "2026-12-18"
    }
   ],
-  "act-1v5lenh": [
-   {
-    "file": "act-1v5lenh/1-2._활동내용_증빙자료.pdf",
-    "name": "2. 활동내용 증빙자료.hwp",
-    "pages": 1,
-    "bytes": 70897,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "d6b430bc0a8a74d4",
-    "at": "2026-12-18"
-   },
-   {
-    "file": "act-1v5lenh/2-3._2027_성장통_멘토링_활동_안내.pdf",
-    "name": "3. 2027 성장통 멘토링 활동 안내.pdf",
-    "pages": 0,
-    "bytes": 61920,
-    "fonts": "ko-nanum-1",
-    "kept": null,
-    "mk": 4,
-    "asIs": true,
-    "srcHash": "7f933f33507e6685",
-    "at": "2026-12-18"
-   }
-  ],
   "auto-jong659275466artclviewdo": [
    {
     "file": "auto-jong659275466artclviewdo/1-제31회_재_부산진구장학회_일반장학생_선발계획_공고문_신청서_포함_.pdf",
@@ -751,19 +726,6 @@
     "kept": null,
     "mk": 4,
     "srcHash": "c08f41e22a8e8644",
-    "at": "2026-12-19"
-   }
-  ],
-  "auto-amepagescholarshipnotice-0l175ha": [
-   {
-    "file": "auto-amepagescholarshipnotice-0l175ha/1-총장_추천서_양식_.pdf",
-    "name": "총장_추천서(양식).hwp",
-    "pages": 2,
-    "bytes": 42257,
-    "fonts": "ko-nanum-1",
-    "kept": 1,
-    "mk": 4,
-    "srcHash": "353ea0202e865bb8",
     "at": "2026-12-19"
    }
   ],
@@ -1206,6 +1168,364 @@
     "srcHash": "8c80a67112ce35bc",
     "at": "2027-01-01"
    }
+  ],
+  "auto-kuk2351216060artclviewdo": [
+   {
+    "file": "auto-kuk2351216060artclviewdo/1-메일_붙임_가._모집공고문_2027_현대차그룹_대학생_교육봉사단_현대점프스쿨_14기_대학생_멘토_모집_안내.pdf",
+    "name": "메일_붙임) 가. 모집공고문_2027 현대차그룹 대학생 교육봉사단 현대점프스쿨 14기 대학생 멘토 모집 안내.pdf",
+    "pages": 3,
+    "bytes": 165613,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e3f714a5df5cea68",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-pnoticedoarticleno368848": [
+   {
+    "file": "auto-pnoticedoarticleno368848/1-_붙임1_2027_부산울산경남지역_고교_출신_협성장학생_선발계획안.pdf",
+    "name": "(붙임1)2027 부산울산경남지역 고교 출신 협성장학생 선발계획안.pdf",
+    "pages": 4,
+    "bytes": 146882,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "d60427927d7dff8f",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-pnoticedoarticleno368848/2-_붙임1-1_2027_건설근로자_자녀_협성장학생_선발계획안.pdf",
+    "name": "(붙임1-1)2027 건설근로자 자녀 협성장학생 선발계획안.pdf",
+    "pages": 4,
+    "bytes": 146830,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "b4482fff65dc46a8",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-krbbskr846634artclviewdo": [
+   {
+    "file": "auto-krbbskr846634artclviewdo/1-붙임_2._인천공항_가치점프_7기_대학생_교육봉사자_모집_포스터.pdf",
+    "name": "붙임 2. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집 포스터.pdf",
+    "pages": 1,
+    "bytes": 1170637,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "38e35bcf7da93786",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-krbbskr846634artclviewdo/2-붙임_1._인천공항_가치점프_7기_대학생_교육봉사자_모집공고.pdf",
+    "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+    "pages": 0,
+    "bytes": 657593,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "3a64182efb35ef3b",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-278bnum5233cate0qidx5233": [
+   {
+    "file": "auto-278bnum5233cate0qidx5233/1-_붙임1_2027학년도_1학기_어의장학생_선발_안내문.pdf",
+    "name": "(붙임1) 2027학년도 1학기 어의장학생 선발 안내문.hwpx",
+    "pages": 2,
+    "bytes": 139142,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "2c535a179252573f",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-278bnum5233cate0qidx5233/2-_붙임3_2027학년도_1학기_Seoultech_가족장학금_선발_안내문.pdf",
+    "name": "(붙임3) 2027학년도 1학기 Seoultech 가족장학금 선발 안내문.hwp",
+    "pages": 2,
+    "bytes": 112681,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "6a18f8d82a4b3f35",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-278bnum5233cate0qidx5233/3-_붙임2_어의장학금_신청_매뉴얼.pdf",
+    "name": "(붙임2) 어의장학금 신청 매뉴얼.pdf",
+    "pages": 9,
+    "bytes": 1230571,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "993a3d094df44962",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-278bnum5233cate0qidx5233/4-_붙임4_Seoultech_가족장학금_신청_매뉴얼.pdf",
+    "name": "(붙임4) Seoultech 가족장학금 신청 매뉴얼.pdf",
+    "pages": 9,
+    "bytes": 1313750,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "d31019c1e776bb09",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-288bnum5233cate0qidx5233": [
+   {
+    "file": "auto-288bnum5233cate0qidx5233/1-붙임_2._인천공항_가치점프_7기_대학생_교육봉사자_모집_포스터.pdf",
+    "name": "붙임 2. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집 포스터.pdf",
+    "pages": 1,
+    "bytes": 1170637,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "38e35bcf7da93786",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-288bnum5233cate0qidx5233/2-붙임_1._인천공항_가치점프_7기_대학생_교육봉사자_모집공고.pdf",
+    "name": "붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+    "pages": 0,
+    "bytes": 657593,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "3a64182efb35ef3b",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-282bnum5233cate0qidx5233": [
+   {
+    "file": "auto-282bnum5233cate0qidx5233/1-1._2027년_종근당고촌재단_생활비_장학생_모집공고_및_FAQ.pdf",
+    "name": "1. 2027년 종근당고촌재단 생활비 장학생 모집공고 및 FAQ.pdf",
+    "pages": 4,
+    "bytes": 61898,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "e4d39a4aa0d5662a",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-282bnum5233cate0qidx5233/2-2._2027년_종근당고촌학사_신규_입사생_모집공고_및_FAQ.pdf",
+    "name": "2. 2027년 종근당고촌학사 신규 입사생 모집공고 및 FAQ.pdf",
+    "pages": 4,
+    "bytes": 72775,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "81d33cb157deb8dc",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-730bnum5233cate0qidx5233": [
+   {
+    "file": "auto-730bnum5233cate0qidx5233/1-_붙임1_특화형_매입임대주택_청년_입주자_모집공고_백암복지재단.pdf",
+    "name": "[붙임1] 특화형 매입임대주택(청년) 입주자 모집공고_백암복지재단.pdf",
+    "pages": 15,
+    "bytes": 471288,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "deef7d86c1cf3d6e",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-730bnum5233cate0qidx5233/2-_붙임2_백암복지재단_장학관_특화형_매입임대주택_소개.pdf",
+    "name": "[붙임2] 백암복지재단 장학관(특화형 매입임대주택) 소개.pdf",
+    "pages": 9,
+    "bytes": 2881200,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "8fd2bbd2057a8f6c",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-730bnum5233cate0qidx5233/3-_붙임4_주거지원장학생_특화형매입임대주택_입주자_모집_Q_A.pdf",
+    "name": "[붙임4] 주거지원장학생(특화형매입임대주택 입주자) 모집 Q&A.pdf",
+    "pages": 7,
+    "bytes": 315126,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "8c55499d3d348e21",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-0yyrw59": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0yyrw59/1-2027년_1학기_농림축산식품부_청년창업농장학금_장학생_선발공고.pdf",
+    "name": "2027년 1학기 농림축산식품부(청년창업농장학금) 장학생 선발공고.hwp",
+    "pages": 3,
+    "bytes": 124253,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "6f7dac3a6e519797",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-5menuid100ptabno5siteno2-0yyrw59/2-2027.1학기_청년창업농장학생_선발안내_포스터.pdf",
+    "name": "2027.1학기 청년창업농장학생 선발안내 포스터.pdf",
+    "pages": 1,
+    "bytes": 3780969,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "1d87087cb8657cc2",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-kuk2351215890artclviewdo": [
+   {
+    "file": "auto-kuk2351215890artclviewdo/1-메일_붙임_2._혜안재단_2027년도_제2기_장학생_모집_안내문.pdf",
+    "name": "메일_붙임) 2. 혜안재단 2027년도 제2기 장학생 모집 안내문.pdf",
+    "pages": 0,
+    "bytes": 114425,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "7916677663d74e2e",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-kuk2351215889artclviewdo": [
+   {
+    "file": "auto-kuk2351215889artclviewdo/1-공문_붙임_1._인천공항_가치점프_7기_대학생_교육봉사자_모집공고.pdf",
+    "name": "공문_붙임) 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf",
+    "pages": 0,
+    "bytes": 657593,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "3a64182efb35ef3b",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-09e95lu": [
+   {
+    "file": "auto-5menuid100ptabno5siteno2-09e95lu/1-1._위드다문화_장학사업_규정.pdf",
+    "name": "1. 위드다문화 장학사업 규정.pdf",
+    "pages": 5,
+    "bytes": 91337,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "fef9d010f979150f",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-pnoticedoarticleno368780": [
+   {
+    "file": "auto-pnoticedoarticleno368780/1-2027학년도_소망장학생_모집요강_1_.pdf",
+    "name": "2027학년도 소망장학생 모집요강 (1).hwp",
+    "pages": 1,
+    "bytes": 129482,
+    "cut": "1~1쪽",
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "ai": "mixed|소망장학생지원서",
+    "srcHash": "f047b8302d71bcd3",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-sknou51826399artclviewdo": [
+   {
+    "file": "auto-sknou51826399artclviewdo/1-_공고문_2027학년도_1학기_교육보호대상자_학비감면_신규_신청_안내_신편입생_재입학생_재학생_시간제등록생_.pdf",
+    "name": "[공고문] 2027학년도 1학기 교육보호대상자 학비감면 신규 신청 안내(신편입생, 재입학생, 재학생, 시간제등록생).hwp",
+    "pages": 3,
+    "bytes": 181134,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "cf0fdbe507427cd9",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-sknou51826399artclviewdo/2-_참고용_지역대학_주소_및_전화번호.pdf",
+    "name": "[참고용] 지역대학 주소 및 전화번호.hwp",
+    "pages": 1,
+    "bytes": 104886,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "34c9f96ddd0b2adb",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-sknou51826399artclviewdo/3-_공고문_2027학년도_1학기_교육보호대상자_학비감면_신규_신청_안내_신편입생_재입학생_재학생_시간제등록생_.pdf",
+    "name": "[공고문] 2027학년도 1학기 교육보호대상자 학비감면 신규 신청 안내(신편입생, 재입학생, 재학생, 시간제등록생).pdf",
+    "pages": 0,
+    "bytes": 90279,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "0b5bd018beb294b7",
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-sknou51826398artclviewdo": [
+   {
+    "file": "auto-sknou51826398artclviewdo/1-_공고문_2027학년도_1학기_나눔장학_신청_안내_신편입생_재입학생_.pdf",
+    "name": "[공고문] 2027학년도 1학기 나눔장학 신청 안내(신편입생, 재입학생).hwp",
+    "pages": 5,
+    "bytes": 197310,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "73aa347e9baa50de",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-sknou51826398artclviewdo/2-_참고용_지역대학_주소_및_전화번호.pdf",
+    "name": "[참고용] 지역대학 주소 및 전화번호.hwp",
+    "pages": 1,
+    "bytes": 104886,
+    "fonts": "ko-nanum-1",
+    "kept": 1,
+    "mk": 4,
+    "srcHash": "34c9f96ddd0b2adb",
+    "at": "2027-01-02"
+   },
+   {
+    "file": "auto-sknou51826398artclviewdo/3-_공고문_2027학년도_1학기_나눔장학_신청_안내_신편입생_재입학생_.pdf",
+    "name": "[공고문] 2027학년도 1학기 나눔장학 신청 안내(신편입생, 재입학생).pdf",
+    "pages": 0,
+    "bytes": 93357,
+    "fonts": "ko-nanum-1",
+    "kept": null,
+    "mk": 4,
+    "asIs": true,
+    "srcHash": "a7ad287c9512ae85",
+    "at": "2027-01-02"
+   }
   ]
  },
  "tried": {
@@ -1279,6 +1599,66 @@
    "ai": "mixed|<붙임1.개인정보수집∙이용및공모전참여동의서>",
    "srcHash": "811396a2c0071a5b",
    "review": true
+  },
+  "auto-tegory1moddocumentuid454|2027년도-MBK장학생-선발-요강.pdf": {
+   "at": "2027-01-02",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid453|2027-조준장학재단-장학생-선발안내.pdf": {
+   "at": "2027-01-02",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid451|붙임3-백암복지재단-주거지원장학생-신청-서류.hwp": {
+   "at": "2027-01-02",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid451|붙임1-특화형-매입임대주택청년-입주자-모집공고_백암복지재단.pdf": {
+   "at": "2027-01-02",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid451|붙임2-백암복지재단-장학관특화형-매입임대주택-소개.pdf": {
+   "at": "2027-01-02",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-tegory1moddocumentuid451|붙임4-주거지원장학생특화형매입임대주택-입주자-모집-QA.pdf": {
+   "at": "2027-01-02",
+   "why": "크기 밖(0KB)",
+   "mk": 4
+  },
+  "auto-sknou51826399artclviewdo|[학생용] KNOU 학사정보 시스템 모바일 매뉴얼_교내장학신청.pdf": {
+   "at": "2027-01-02",
+   "why": "너무 큼(5958KB > 5MB)",
+   "mk": 4
+  },
+  "auto-sknou51826398artclviewdo|[학생용] KNOU 학사정보 시스템 모바일 매뉴얼_교내장학신청.pdf": {
+   "at": "2027-01-02",
+   "why": "너무 큼(5958KB > 5MB)",
+   "mk": 4
+  },
+  "auto-larshipdoarticleno379831|2027년 1학기 1차 국가근로장학금 학생신청 방법(모바일앱).pdf": {
+   "at": "2027-01-02",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "mk": 4
+  },
+  "auto-larshipdoarticleno379831|2027년 1학기 1차 국가근로장학금 학생신청 방법(홈페이지).pdf": {
+   "at": "2027-01-02",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "mk": 4
+  },
+  "auto-larshipdoarticleno381654|붙임 1. 『인천공항 가치점프』 7기 대학생 교육봉사자 모집공고.pdf": {
+   "at": "2027-01-02",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "mk": 4
+  },
+  "auto-larshipdoarticleno381433|2. 혜안재단 2027년도 제2기 장학생 모집 안내문.pdf": {
+   "at": "2027-01-02",
+   "why": "오류(TypeError · UND_ERR_CONNECT_TIMEOUT · fetch failed)",
+   "mk": 4
   }
  }
 }

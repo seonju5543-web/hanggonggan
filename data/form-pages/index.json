@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "items": {
   "auto-o2432actionviewno9994682": [
    {
@@ -1111,6 +1111,339 @@
     "at": "2027-01-01",
     "verdict": "broken",
     "ai": "mixed|<붙임1.개인정보수집및이용동의서>"
+   }
+  ],
+  "auto-kuk2351216060artclviewdo": [
+   {
+    "src": "elig-1dy7my-1.pdf",
+    "srcBytes": 165613,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-pnoticedoarticleno368848": [
+   {
+    "src": "elig-1uisye-1.pdf",
+    "srcBytes": 146882,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-1uisye-2.pdf",
+    "srcBytes": 146830,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-krbbskr846634artclviewdo": [
+   {
+    "src": "elig-mvzyjd-1.pdf",
+    "srcBytes": 1170637,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-mvzyjd-2.pdf",
+    "srcBytes": 657593,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-278bnum5233cate0qidx5233": [
+   {
+    "src": "elig-1fnt3j-1.hwpx",
+    "srcBytes": 95654,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-1fnt3j-2.hwp",
+    "srcBytes": 80896,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-288bnum5233cate0qidx5233": [
+   {
+    "src": "elig-1svusq-1.pdf",
+    "srcBytes": 1170637,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-1svusq-2.pdf",
+    "srcBytes": 657593,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-282bnum5233cate0qidx5233": [
+   {
+    "src": "elig-fe32vc-1.pdf",
+    "srcBytes": 61898,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-fe32vc-2.pdf",
+    "srcBytes": 72775,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-730bnum5233cate0qidx5233": [
+   {
+    "src": "elig-1ftc27-1.pdf",
+    "srcBytes": 471288,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-1ftc27-2.pdf",
+    "srcBytes": 315126,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "form-1ftc27-2.pdf",
+    "srcBytes": 2881200,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-kuk2351215890artclviewdo": [
+   {
+    "src": "elig-1ey6oa-1.pdf",
+    "srcBytes": 114425,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-kuk2351215889artclviewdo": [
+   {
+    "src": "elig-cb97on-1.pdf",
+    "srcBytes": 657593,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-5menuid100ptabno5siteno2-09e95lu": [
+   {
+    "src": "form-1k148z-1.pdf",
+    "srcBytes": 91337,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "auto-pnoticedoarticleno368780": [
+   {
+    "file": "auto-pnoticedoarticleno368780/1-elig-k7p9rt-1_p2-6.pdf",
+    "name": "공고문 안 신청서 서식 (2~6쪽)",
+    "pages": 5,
+    "bytes": 667373,
+    "src": "elig-k7p9rt-1.hwp",
+    "srcBytes": 104448,
+    "srcPages": "2~6",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2027-01-02",
+    "ai": "mixed|소망장학생지원서"
+   }
+  ],
+  "auto-sknou51826399artclviewdo": [
+   {
+    "src": "elig-v5dqbp-1.hwp",
+    "srcBytes": 69632,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "form-v5dqbp-5.hwp",
+    "srcBytes": 161280,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-v5dqbp-2.pdf",
+    "srcBytes": 90279,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "auto-sknou51826398artclviewdo": [
+   {
+    "src": "elig-bdtg45-1.hwp",
+    "srcBytes": 74752,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "file": "auto-sknou51826398artclviewdo/2-form-bdtg45-4_p1-1.pdf",
+    "name": "공고문 안 신청서 서식 (1쪽)",
+    "pages": 1,
+    "bytes": 122919,
+    "src": "form-bdtg45-4.hwp",
+    "srcBytes": 110080,
+    "srcPages": "1",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2027-01-02",
+    "ai": "mixed|서식3"
+   },
+   {
+    "src": "form-bdtg45-6.hwp",
+    "srcBytes": 161280,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   },
+   {
+    "src": "elig-bdtg45-2.pdf",
+    "srcBytes": 93357,
+    "none": true,
+    "at": "2027-01-02",
+    "why": "AI: 서식 없는 내용 문서",
+    "ai": "content|"
+   }
+  ],
+  "kosaf-2700048003": [
+   {
+    "file": "kosaf-2700048003/1-2026-10호_재_하동군장학재단_2027년도_장학생_선발계획_공고_1__p10-10.pdf",
+    "name": "공고문 안 신청서 서식 (10쪽)",
+    "pages": 1,
+    "bytes": 85870,
+    "src": "2026-10호 (재)하동군장학재단 2027년도 장학생 선발계획 공고 (1).pdf",
+    "srcBytes": 310169,
+    "srcPages": "10",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2700048005": [
+   {
+    "file": "kosaf-2700048005/1-2026-10호_재_하동군장학재단_2027년도_장학생_선발계획_공고_1__p10-10.pdf",
+    "name": "공고문 안 신청서 서식 (10쪽)",
+    "pages": 1,
+    "bytes": 85870,
+    "src": "2026-10호 (재)하동군장학재단 2027년도 장학생 선발계획 공고 (1).pdf",
+    "srcBytes": 310169,
+    "srcPages": "10",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471001": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471002": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471003": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471006": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471007": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471008": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471009": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2000471010": [
+   {
+    "src": "★2027학년도 장학생 선발계획 공고문.pdf",
+    "srcBytes": 293012,
+    "none": true,
+    "at": "2027-01-02"
+   }
+  ],
+  "kosaf-2700496001": [
+   {
+    "file": "kosaf-2700496001/1-_붙임1_2027학년도_정수장학회_장학생_선발요강_p5-5.pdf",
+    "name": "공고문 안 신청서 서식 (5쪽)",
+    "pages": 1,
+    "bytes": 140039,
+    "src": "【붙임1】 2027학년도 정수장학회 장학생 선발요강.pdf",
+    "srcBytes": 178578,
+    "srcPages": "5",
+    "from": "공고문 서식 쪽 떼기",
+    "at": "2027-01-02"
    }
   ]
  }
